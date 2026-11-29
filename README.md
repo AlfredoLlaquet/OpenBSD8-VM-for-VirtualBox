@@ -33,7 +33,7 @@ You need VirtualBox on a 64-bit Intel or AMD computer. These are x86-64 guests. 
 | --- | --- |
 | System → Motherboard | Under **Features**, check **I/O APIC** and leave **UEFI** unchecked to use legacy BIOS. |
 | System → Motherboard → Pointing Device | Choose **USB Tablet**. Enable the USB controller if prompted. USB 1.1 (OHCI) is sufficient. |
-| Display → Screen | Choose **VBoxVGA** and leave **3D Acceleration** unchecked. Set video memory to **64 MB** for the original Xfce edition or **128 MB** for the other three editions. |
+| Display → Screen | Choose **VMSVGA** and leave **3D Acceleration** unchecked. Set video memory to **64 MB** for the original Xfce edition or **128 MB** for the other three editions. |
 | Network → Adapter 1 | Choose **NAT** and the **Intel PRO/1000 MT Desktop (82540EM)** adapter. Check **Cable Connected**. |
 
 5. **Save the settings.** Click **OK**. Your VM is now ready to start.
@@ -110,7 +110,8 @@ Use the desktop’s power menu when available. From any edition, run `su -` in a
 | Symptom | What to check |
 | --- | --- |
 | No bootable medium, or an installer starts | Attach the extracted VDI to AHCI port 0, keep the optical drive empty, and leave **UEFI** unchecked. |
-| The desktop does not appear | Check the graphics controller, video memory, 3D setting, and the edition’s RAM. |
+| The VM is taking a long time to boot | The VM may be paused. In the VM window, open the **Machine** menu. If **Pause** is checked, select it to clear the check mark and resume booting. The VM may pause more than once during startup, so repeat this step if it happens again. |
+| If the screen stays black or the desktop fails to appear after login | Check the graphics controller, video memory, 3D setting, and the edition’s RAM. Try changing the graphics controller to **VBoxVGA**. |
 | The mouse is captured | Select USB Tablet. The Host key shown at the bottom of the VM window releases captured input. |
 | Login fails | Check capitalization and the US keyboard layout. The root password contains both an underscore and a period. |
 | No network | Recheck NAT, the Intel adapter model, and Cable Connected. |
