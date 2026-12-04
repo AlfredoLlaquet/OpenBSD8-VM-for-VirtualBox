@@ -1,10 +1,10 @@
 # OpenBSD 8 desktops for VirtualBox
 
+Created and directed by **Alfredo Llaquet-Alsina**. Implemented by **ChatGPT**.
+
 Choose Xfce, GNOME, KDE Plasma, or cwm. Each download contains a separate virtual hard disk with OpenBSD 8.0 and one desktop already installed. Attach the disk in VirtualBox and sign in.
 
 **Companion project** · [FreeBSD 15 desktops for VirtualBox](https://github.com/AlfredoLlaquet/FreeBSD15-VM-for-VirtualBox)
-
-Created and directed by **Alfredo Llaquet-Alsina**. Implemented by **ChatGPT**.
 
 ## Choose your desktop
 
@@ -211,7 +211,7 @@ Every archive contains `SHA256SUMS` for the extracted VDI. Check it **before the
 
 For maintainers following the numbered releases, **Prepare desktop packages** produces an edition-specific checkpoint retained for two days. The release workflow accepts that run ID or selects the newest available matching checkpoint on `main`. It verifies the original VDI’s hash after testing, tests the archive, hashes the VDI streamed back out of it, and compares each uploaded asset’s size and SHA-256 with the local file before publishing. A later build can receive newer packages. To identify exactly what ran in a particular release, start with that release’s inventory and report. [Preparation workflow](.github/workflows/prepare.yml) · [Release workflow](.github/workflows/release.yml) · [Packaging script](editions/package.sh)
 
-## License
+### License
 
 The project’s original scripts, workflows, configuration, and documentation use the [Unlicense](LICENSE). The operating system and bundled applications retain their individual licenses. [Third-party notices](THIRD-PARTY-NOTICES.txt).
 
