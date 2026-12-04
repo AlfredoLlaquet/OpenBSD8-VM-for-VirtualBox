@@ -42,7 +42,7 @@ You need VirtualBox on a 64-bit Intel or AMD computer. These are x86-64 guests. 
 
 ## Recommended desktop settings
 
-**GNOME only.** When the FreeBSD VM locks after sitting idle, it can accept the correct password and take you straight back to the lock screen. We recommend turning off automatic screen blanking after your first sign-in so the display stays on while the VM is idle.
+**GNOME only.** When the OpenBSD VM locks after sitting idle, it can accept the correct password and take you straight back to the lock screen. We recommend turning off automatic screen blanking after your first sign-in so the display stays on while the VM is idle.
 
 Open **Settings → Power**, select **Power Saving** if that tab is shown, and turn off **Automatic Screen Blank**.
 

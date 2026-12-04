@@ -51,6 +51,7 @@ Earlier entries cite commits on `main`. The file map describes the tree after th
 | 2026-11-29 | The README changed its graphics recommendation to VMSVGA, retained VBoxVGA in display troubleshooting, and explained how to resume a boot paused by VirtualBox. The change affected the README alone. See `fc75701`. |
 | 2026-11-30 | Created `development` at `main` commit `fc75701`. That tree contained neither repository instruction file. Added the one-sentence `AGENTS.md` and established `BETTER_AGENTS.md` as the place to maintain directives, decisions, change history, and the file map. |
 | 2026-12-04 | Updated the required opening paragraph in `BETTER_AGENTS.md`. In `README.md`, placed About the Author immediately before the Nerd Section, moved the attribution directly below the title, and made License a subsection of the Nerd Section. Prepared the documentation-only promotion from `development` to `main` with no release or GitHub Actions run. |
+| 2026-12-04 | Corrected the guest name from FreeBSD to OpenBSD in the GNOME screen-blanking instructions in `README.md`. |
 
 ## File map
 
