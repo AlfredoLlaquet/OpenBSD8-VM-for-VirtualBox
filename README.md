@@ -117,6 +117,12 @@ Use the desktop’s power menu when available. From any edition, run `su -` in a
 | No network | Recheck NAT, the Intel adapter model, and Cable Connected. |
 | VirtualBox reports a duplicate disk UUID | Use VirtualBox’s **Clone** command when making an independent copy of an already registered VM. |
 
+---
+
+## About the Author
+
+Alfredo Llaquet-Alsina is a BSD enthusiast and a writer. His literary work is freely available at [www.TheCrumbs.org](https://www.thecrumbs.org/).
+
 ## Nerd Section
 
 ### How the image is prepared and verified
@@ -211,4 +217,3 @@ For maintainers following the numbered releases, **Prepare desktop packages** pr
 
 The project’s original scripts, workflows, configuration, and documentation use the [Unlicense](LICENSE). The operating system and bundled applications retain their individual licenses. [Third-party notices](THIRD-PARTY-NOTICES.txt).
 
-### Alfredo Llaquet-Alsina is not only a BSD enthusiast, but also a writer. Please visit [www.TheCrumbs.org](https://www.thecrumbs.org/) and take a look at his work, free for everyone.
