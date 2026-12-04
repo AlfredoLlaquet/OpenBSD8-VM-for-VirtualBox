@@ -53,6 +53,7 @@ Earlier entries cite commits on `main`. The file map describes the tree after th
 | 2026-12-04 | Updated the required opening paragraph in `BETTER_AGENTS.md`. In `README.md`, placed About the Author immediately before the Nerd Section, moved the attribution directly below the title, and made License a subsection of the Nerd Section. Prepared the documentation-only promotion from `development` to `main` with no release or GitHub Actions run. |
 | 2026-12-04 | Corrected the guest name from FreeBSD to OpenBSD in the GNOME screen-blanking instructions in `README.md`. |
 | 2026-12-05 | Added a workaround to `README.md` for GNOME users whose GTK apps show black windows. The troubleshooting table explains how to open xterm and set the Cairo renderer through a per-user autostart entry. |
+| 2026-12-05 | Introduced the GNOME instructions in the “What to check” column of `README.md` with “Try the following workaround.” |
 
 ## File map
 
