@@ -117,8 +117,6 @@ Use the desktop’s power menu when available. From any edition, run `su -` in a
 | No network | Recheck NAT, the Intel adapter model, and Cable Connected. |
 | VirtualBox reports a duplicate disk UUID | Use VirtualBox’s **Clone** command when making an independent copy of an already registered VM. |
 
----
-
 ## About the Author
 
 Alfredo Llaquet-Alsina is a BSD enthusiast and a writer. His literary work is freely available at [www.TheCrumbs.org](https://www.thecrumbs.org/).
