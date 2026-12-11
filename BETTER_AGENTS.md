@@ -173,9 +173,13 @@ The `collection/audit.py` script downloads every published ZIP part without sign
 The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328), which passed after the shutdown check learned to wait for VirtualBox to release its console. For GNOME, Plasma and cwm, [run 48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) verified guest shutdown as well as both boots. These tests used copies of the original disks.
 
 
+`collection/MakeSplitZip.java` writes split ZIP64 volumes with the correct offsets even when a compressed disk entry exceeds 4 GiB.
+
+`collection/reserve-tag.sh` reserves each prerelease tag on development before obtaining the disk for packaging. If the branch has advanced, only documentation changes are allowed between the run and its tag.
+
 ## December 11, 2026 — Recovery checkpoint for the desktop collection
 
-Keep work and releases on `development`. Never alter `main` or its downloads until Alfredo authorizes promotion. All four OpenBSD editions passed the two-boot desktop and shutdown tests. The Xfce repeat verified clean power-off after VirtualBox closed its console.
+Keep work and releases on `development`. Never alter `main` or its downloads until Alfredo authorizes promotion. All four desktops passed startup, graphical use, reboot and guest shutdown. All four public ZIP downloads passed the extraction and original-checksum audit. No further build or verification run is needed. Finish recording the independent download checks.
 
 | Task | Run |
 | --- | --- |

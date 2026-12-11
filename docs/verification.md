@@ -8,7 +8,7 @@ The original SHA-256 values come from the editions that readers could download b
 
 | Edition | Original VDI SHA-256 | Settings walkthrough | VDI SHA-256 from the new public ZIP |
 | --- | --- | --- | --- |
-| OpenBSD 8.0 with Xfce | [`f0ed99f2e89fef5bca1121c6588c1fab2ffbe79488dcd2d2c996b3c67d9926a2`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-xfce-public-45953251746-1) | Passed | Pending |
-| OpenBSD 8.0 with GNOME | [`91262ab68890eb0efe202c1bf9971bbf11d8334b8476330b9d6ec81db061089e`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1) | Pending | Pending |
-| OpenBSD 8.0 with KDE Plasma | [`e87a86c7f2a83cfa5f380416d037d3da8f59700f5f594116a8220cfee6f50c09`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1) | Pending | Pending |
-| OpenBSD 8.0 with cwm | [`abba0a29ffe7c4b14a619fdbde3c8e50c3a6dfd7667f3ac7b2b1c11aa3be4334`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1) | Pending | Pending |
+| OpenBSD 8.0 with Xfce | [`f0ed99f2e89fef5bca1121c6588c1fab2ffbe79488dcd2d2c996b3c67d9926a2`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-xfce-public-45953251746-1) | Passed | Package contents checked |
+| OpenBSD 8.0 with GNOME | [`91262ab68890eb0efe202c1bf9971bbf11d8334b8476330b9d6ec81db061089e`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1) | Passed | Package contents checked |
+| OpenBSD 8.0 with KDE Plasma | [`e87a86c7f2a83cfa5f380416d037d3da8f59700f5f594116a8220cfee6f50c09`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1) | Passed | Package contents checked |
+| OpenBSD 8.0 with cwm | [`abba0a29ffe7c4b14a619fdbde3c8e50c3a6dfd7667f3ac7b2b1c11aa3be4334`](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1) | Passed | Package contents checked |

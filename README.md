@@ -12,12 +12,10 @@ You’ll need [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on a 64-bi
 
 | Edition | Desktop | RAM (MB) | Processors | Download size | Download |
 | --- | --- | ---: | ---: | ---: | --- |
-| OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | — | ZIP in preparation |
-| OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | — | ZIP in preparation |
-| OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | — | ZIP in preparation |
+| OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | 1.50 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-xfce-48840507647-1/OpenBSD-8.0-Xfce-amd64.zip) |
+| OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | 2.15 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/OpenBSD-8.0-GNOME-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/OpenBSD-8.0-GNOME-amd64.zip) |
+| OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | 3.34 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/OpenBSD-8.0-Plasma-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/OpenBSD-8.0-Plasma-amd64.zip) |
 | OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | 1.85 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/OpenBSD-8.0-cwm-amd64.zip) |
-
-> This is the development branch. “ZIP in preparation” means that the public download has not yet passed all checks.
 
 ## Download and extract your virtual disk
 
@@ -92,25 +90,25 @@ In the terminal, press **Enter** after each command or password. When you type a
 
 Open the applications menu on the panel to start a program. Use **Thunar** to browse your files. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.4 GB** on your computer. OpenBSD sees a **16 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-xfce-public-45953251746-1)
+Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.73 GB** on your computer. VirtualBox shows a disk capacity of **16.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-xfce-48840507647-1)
 
-![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-xfce-public-45953251746-1/desktop.png)
+![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-xfce-48840507647-1/desktop.png)
 
 ### GNOME
 
 Press **Super** (the Windows or Command key) to open the Activities overview. Start typing an application name to find it. **Files** opens your home folder. Search for **Tour** for a guided introduction. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1)
+GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-gnome-48839986151-1)
 
-![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-gnome-46052866705-1/desktop.png)
+![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/desktop.png)
 
 ### KDE Plasma
 
 Click the application launcher on the panel or press **Alt+Space** and type the name of a program. **Dolphin** manages your files. **Konsole** opens a terminal. To change the appearance of the desktop, open **System Settings**.
 
-Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1)
+Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-plasma-48839986151-1)
 
-![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-plasma-46052053042-1/desktop.png)
+![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/desktop.png)
 
 ### cwm
 
@@ -132,7 +130,7 @@ Press **Super+P**, type a program name, and press **Enter**. **Super** is the Wi
 | Super+Shift+1 through Super+Shift+4 | Move the active window to a workspace. |
 | Super+Shift+Q | Log out and return to the sign-in screen. |
 
-OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-cwm-48839986151-1)
+OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-cwm-48839986151-1)
 
 ![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/desktop.png)
 
