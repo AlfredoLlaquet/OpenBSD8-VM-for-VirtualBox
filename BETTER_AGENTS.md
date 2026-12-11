@@ -175,7 +175,7 @@ The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-V
 
 ## December 11, 2026 — Recovery checkpoint for the desktop collection
 
-All changes and new download links are on `development`. All four editions passed startup, graphical use, reboot and shutdown in VirtualBox. Every public ZIP was downloaded and checked independently. The SHA-256 of each VDI matched its original. All four graphical setup walkthroughs passed. There are no pending releases or tests.
+All changes and new download links are on `development`. All four editions passed startup, graphical use, reboot and shutdown in VirtualBox. Every public ZIP was downloaded and checked independently. The SHA-256 of each VDI matched its original. The graphical setup walkthroughs also passed for all four editions. No OpenBSD release or test is pending.
 
 | Task | Run |
 | --- | --- |

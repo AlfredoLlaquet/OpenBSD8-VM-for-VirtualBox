@@ -4,7 +4,7 @@ These checks took place on December 11, 2026. The setup walkthrough used Oracle 
 
 For each edition, the reviewer created a new machine in the graphical interface, chose an existing test disk, clicked **Finish**, and moved the disk from IDE to SATA port 0. After the reviewer clicked **OK**, VirtualBox reported the expected operating system profile, base memory, processor count, firmware, USB tablet, USB controller, graphics controller, video memory, 3D setting, and network adapter. Each machine remained powered off. The walkthrough used empty example disks. The separate desktop tests start copies of the installed systems.
 
-All four public virtual disks matched their originals. The two SHA-256 values for each disk appear side by side below. The reviewer downloaded every ZIP part from GitHub without signing in, checked each part against its published checksum, and calculated the SHA-256 of every extracted disk. Each ZIP contained its disk and five accompanying files. The instructions and disk information inside each ZIP matched the copies on its release page.
+All four public virtual disks matched their originals. The table gives the original and newly calculated SHA-256 for each disk. The reviewer downloaded every ZIP part from GitHub without signing in, checked each part against its published checksum, and calculated the SHA-256 of every extracted disk. Each ZIP contained its disk and five accompanying files. The instructions and disk information inside each ZIP matched the copies on its release page.
 
 | Edition | Original VDI SHA-256 | Settings walkthrough | VDI SHA-256 from the new public ZIP |
 | --- | --- | --- | --- |
