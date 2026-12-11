@@ -1,0 +1,18 @@
+{
+  "xfce": {
+    "name": "OpenBSD-8.0-Xfce-amd64",
+    "sha256": "f0ed99f2e89fef5bca1121c6588c1fab2ffbe79488dcd2d2c996b3c67d9926a2"
+  },
+  "gnome": {
+    "name": "OpenBSD-8.0-GNOME-amd64",
+    "sha256": "91262ab68890eb0efe202c1bf9971bbf11d8334b8476330b9d6ec81db061089e"
+  },
+  "plasma": {
+    "name": "OpenBSD-8.0-Plasma-amd64",
+    "sha256": "e87a86c7f2a83cfa5f380416d037d3da8f59700f5f594116a8220cfee6f50c09"
+  },
+  "cwm": {
+    "name": "OpenBSD-8.0-cwm-amd64",
+    "sha256": "abba0a29ffe7c4b14a619fdbde3c8e50c3a6dfd7667f3ac7b2b1c11aa3be4334"
+  }
+}

@@ -29,7 +29,7 @@ This repository builds four OpenBSD 8.0/amd64 virtual hard disks. Each starts at
 
 ### VirtualBox settings and recorded results
 
-Use two processors, legacy BIOS, I/O APIC, SATA port 0 on an AHCI controller, USB Tablet, NAT with the Intel 82540EM adapter, VMSVGA and disabled 3D acceleration. Earlier automated tests used VBoxVGA and 128 MB of video memory for all four editions. The current VirtualBox tests match the settings in the README and the offline guides. Check `collection/editions.json`, `collection/verify.sh`, `editions/vbox.py` and `editions/legacy-proof.py` together whenever hardware settings change.
+Use two processors, legacy BIOS, I/O APIC, SATA port 0 on an AHCI controller, USB Tablet, NAT with the Intel 82540EM adapter, VMSVGA and disabled 3D acceleration. Earlier automated tests used VBoxVGA and 128 MB of video memory for all four editions. In [run 48837030144](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48837030144), all four passed their graphical login, terminal, networking and reboot tests on VMSVGA. The current VirtualBox tests match the settings in the README and the offline guides. Check `collection/editions.json`, `collection/verify.sh`, `editions/vbox.py` and `editions/legacy-proof.py` together whenever hardware settings change.
 
 | Edition | RAM (MB) | Video memory (MB) | Virtual disk capacity | Previous observations |
 | --- | ---: | ---: | ---: | --- |
@@ -161,3 +161,20 @@ Each link names one tracked file relative to the repository root.
 The `collection/audit.py` script downloads every published ZIP part without signing in. It checks all six filenames, the download checksums, both copies of the guide and image information, and the extracted disk against its recorded SHA-256. The ZIP release workflow must pass this public download check.
 
 The ZIP release for xfce uses the repeated VirtualBox check from [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328). Wait for a successful shutdown result before packaging the original disk.
+
+
+## December 11, 2026 — Recovery checkpoint for the desktop collection
+
+Alfredo authorized work on the development branches of FreeBSD15-VM-for-VirtualBox, OtherBSD-VM-for-VirtualBox and OpenBSD8-VM-for-VirtualBox. Keep main and its existing releases unchanged. He wants ZIP files, with the original VDI and five accompanying files in each archive. The three READMEs use the same structure. A row marked “ZIP in preparation” must not offer a download until its test and public download audit have both passed.
+
+The README, packaging code and VirtualBox tests are committed here. The exact original VDI filenames and SHA-256 values are in `collection/original-disks.json` (the `name` field excludes the .vdi suffix). These identities were recovered from the original public releases. The source archive URLs and SHA-256 values are in `collection/editions.json`. Every test and archive can be recovered from those sources without reinstalling a guest. GitHub retains the successful test artifacts for 30 days. The source downloads and released ZIPs remain available after those artifacts expire.
+
+| Work | GitHub Actions run |
+| --- | --- |
+| Original two-boot checks (all editions passed) | [48837030144](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48837030144) |
+| Desktop and guest shutdown tests | [48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) |
+| Repeated tests after a verification fix | [48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328) |
+| First ZIP publication and public download audit | [48839986151](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839986151) |
+| ZIP publication from the repeated tests | [48840507647](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48840507647) |
+
+**How to resume.** Open the run for each edition and read the named job. A failed sibling does not invalidate a successful job. The ZIP job must pass the final step that anonymously downloads the new ZIP, extracts the VDI and matches the original hash. Check that the release is a prerelease, has no standalone VDI and contains all advertised ZIP parts. Update the download row using their actual sizes and download URLs, and point the screenshot and report to the same release. The other sections of the README are already in place. If one test failed, use the job log and diagnostics to fix that test. Repeat only the affected editions. Use `[check disks EDITION]` in a development commit that changes a verifier or `collection/` and `[package ZIP EDITION RUN_NUMBER]` in a later development commit to use that successful test. Neither operation installs an operating system. Do not fast-forward main.

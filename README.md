@@ -2,121 +2,168 @@
 
 Created and directed by **Alfredo Llaquet-Alsina**. Implemented by **ChatGPT**.
 
-Choose Xfce, GNOME, KDE Plasma, or cwm. Each download contains a separate virtual hard disk with OpenBSD 8.0 and one desktop already installed. Attach the disk in VirtualBox and sign in.
+Choose Xfce, GNOME, KDE Plasma or cwm. Each edition comes with OpenBSD 8.0 and one desktop already installed. Download a virtual hard disk and start the installed system in a window on your computer. Each edition is a separate download.
 
-**Companion project** · [FreeBSD 15 desktops for VirtualBox](https://github.com/AlfredoLlaquet/FreeBSD15-VM-for-VirtualBox)
+**Also in this collection** · [FreeBSD desktops](https://github.com/AlfredoLlaquet/FreeBSD15-VM-for-VirtualBox/tree/development) · [Other BSD desktops](https://github.com/AlfredoLlaquet/OtherBSD-VM-for-VirtualBox/tree/development)
 
 ## Choose your desktop
 
-All four disks were tested in **VirtualBox 7.2.22**. The download size includes every archive part.
+You’ll need [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on a 64-bit Intel or AMD computer. These disks cannot run in VirtualBox on an Apple silicon Mac or an Arm-based Windows PC. The instructions below use the English menus in VirtualBox 7.2.22. The RAM and processor settings are for one running machine.
 
-| Edition | What you get | Recommended RAM | Download |
-| --- | --- | ---: | --- |
-| Xfce | A familiar panel, applications menu, and Thunar file manager. | 3 GiB | [ZIP · 1.49 GB](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-xfce-public-45953251746-1/OpenBSD-8.0-Xfce-amd64.zip) |
-| GNOME | An Activities overview, searchable apps, and the Files browser. | 6 GiB | [1 part · 1.52 GB](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1) |
-| KDE Plasma | A customizable panel, Dolphin file manager, and Konsole terminal. | 6 GiB | [2 parts · 2.45 GB](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1) |
-| cwm | A charcoal desktop with keyboard shortcuts, a slim panel, and a live system monitor. | 3 GiB | [1 part · 1.30 GB](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1) |
+| Edition | Desktop | RAM (MB) | Processors | Download size | Download |
+| --- | --- | ---: | ---: | ---: | --- |
+| OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | — | ZIP in preparation |
+| OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | — | ZIP in preparation |
+| OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | — | ZIP in preparation |
+| OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | — | ZIP in preparation |
 
-## Set up VirtualBox
+> This is the development branch. “ZIP in preparation” means that the public download has not yet passed all checks.
 
-You need VirtualBox on a 64-bit Intel or AMD computer. These are x86-64 guests. VirtualBox on an Apple silicon Mac or an ARM-based Windows computer requires a different guest architecture. **Host** means your normal computer. **Guest** means the OpenBSD desktop inside the VM window.
+## Download and extract your virtual disk
 
-1. **Download one edition.** On its release page, expand **Assets**. For a ZIP, extract it normally. For a numbered 7-Zip archive, download every file ending in `.7z.001`, `.002`, and so on into one folder. Open the first part with 7-Zip or an archive manager that supports split 7z files, and extract once. GitHub’s **Source code** links contain the build scripts. The extracted **`.vdi`** is the installed disk. Keep it in a permanent folder.
-2. **Create the machine.** In VirtualBox Manager, click **New**, give the VM a name such as **OpenBSD Plasma**, and select **BSD → OpenBSD (64-bit)**. Leave **ISO Image** empty. Set **2 processors** and the memory shown above. In VirtualBox, 3 GiB is **3072 MB** and 6 GiB is **6144 MB**. Leave **UEFI** unchecked.
+1. Choose one edition in the table. Allow room on your computer for both the download and the extracted disk. You can find the extracted disk size under [Using your edition](#using-your-edition). Download **every file in that row** and save them in the same folder. A small archive consists of one `.zip` file. A larger archive also has numbered parts ending in `.z01`, `.z02` and so on.
+2. Open the file ending in **`.zip`**. For an archive with numbered parts, use an archive manager that supports split ZIP files, such as [7-Zip](https://www.7-zip.org/). Choose **Extract** and select a permanent folder for the six files inside.
+3. In the extracted folder, find the file ending in **`.vdi`**. That is your virtual hard disk. For example, the OpenBSD Xfce disk is named `OpenBSD-8.0-Xfce-amd64.vdi`. Leave the disk in that folder once you attach it to VirtualBox. The accompanying `START-HERE.txt` contains these instructions with the settings for your edition.
 
-   If the wizard offers **Use an existing virtual hard disk file**, select that option, then browse to the `.vdi` file you extracted in step 1 and choose it. This attaches the file as the new VM’s hard drive. It already contains OpenBSD and your chosen desktop. If the wizard skips this option, finish creating the VM and attach the disk in step 3.
+On a **FreeBSD host**, you can extract any edition from a terminal. If you don’t have 7-Zip, install it as root with `pkg install 7-zip`. In a terminal in your download folder, run `7zz x OpenBSD-8.0-Xfce-amd64.zip` for OpenBSD Xfce. For a different edition, use the name of its file ending in `.zip`.
 
-3. **Attach the disk.** With the machine powered off, open **Settings → Storage**. Switch to **Expert** view if necessary. Find **Controller: AHCI** or add an **AHCI (SATA)** controller. If the wizard placed the extracted VDI under **Controller: IDE**, drag its entry onto **Controller: AHCI**. To attach it manually, select the AHCI controller, click **Add Hard Disk**, then **Add** to locate the VDI and **Choose**. Remove the attachment of any blank disk the wizard created. The downloaded VDI should be the only hard disk, on **AHCI port 0**. The empty IDE optical drive can stay where it is.
-4. **Set the remaining hardware.** In the VM’s **Settings** window, apply the settings in the table below.
+## Create your virtual machine
 
-| VirtualBox setting | What to select |
+1. Open **VirtualBox Manager**. Click **Home**, then **Preferences**. Select **Expert** and click **OK**. Expert mode lets you choose an existing disk when you create the machine.
+2. On the **Home** toolbar, click **New**. The window that opens has sections you can expand.
+3. Under **Virtual machine name and operating system**, enter a **VM Name**, such as **OpenBSD Xfce**. Leave **ISO Image** empty. The disk you extracted already contains the operating system.
+4. Choose **BSD** for **OS**, **OpenBSD** for **OS Distribution** and **OpenBSD (64-bit)** for **OS Version**.
+5. Expand **Specify virtual hardware**. In **Base Memory**, enter the RAM value from your edition’s row above. In **Number of CPUs**, enter the processor count from the same row.
+6. Leave **Use EFI** unchecked.
+7. Expand **Specify virtual hard disk**. Select **Use an Existing Virtual Hard Disk File**.
+8. Click the **folder button** beside the disk list. In the **Hard Disk Selector** window, click **Add**.
+9. Browse to the permanent folder you chose during extraction. Select the **`.vdi`** file and click **Open**.
+10. Back in the **Hard Disk Selector**, select that disk and click **Choose**.
+11. **Click Finish.** Your new machine appears in VirtualBox Manager. Leave the machine powered off while you set up its hardware.
+
+## Configure your virtual machine
+
+1. Select the machine you just created. Click **Settings** and open **Storage**.
+2. Look at the **Devices** list. If the disk is under **Controller: IDE** and there is no SATA controller, click **Add controller**, the leftmost icon below the list. Choose **AHCI (SATA)**.
+3. Click the **`.vdi`** under **Controller: IDE** and drag it onto **Controller: AHCI**. Leave the empty optical drive on IDE. If the disk is already on the SATA controller, leave it there.
+4. Click the disk in its new location. On the right, **Hard Disk** should show **SATA Port 0**.
+5. Open **USB**. Check **Enable USB Controller** and select **USB 1.1 (OHCI) Controller**.
+6. Open **System → Motherboard**. Choose **USB Tablet** for **Pointing Device** and check **I/O APIC**. Leave **UEFI** unchecked.
+7. Open **Display → Screen**. Select **VMSVGA** for **Graphics Controller**. Set **Video Memory** to **64 MB** for Xfce or **128 MB** for the other three editions. Leave **3D Acceleration** unchecked.
+8. Open **Network → Adapter 1**. Check **Enable Network Adapter**. Choose **NAT** in the **Attached to** list and **Intel PRO/1000 MT Desktop (82540EM)** for **Adapter Type**. Check **Virtual Cable Connected**.
+9. **Click OK** to save the settings and return to VirtualBox Manager.
+
+## Start your virtual machine
+
+Select your machine in VirtualBox Manager and **click Start**. A new window shows the system starting up. Wait for the desktop or sign-in screen. Click inside the window before typing.
+
+## Sign in and change your passwords
+
+| Edition | What happens when you start the machine |
 | --- | --- |
-| System → Motherboard | Under **Features**, check **I/O APIC** and leave **UEFI** unchecked to use legacy BIOS. |
-| System → Motherboard → Pointing Device | Choose **USB Tablet**. Enable the USB controller if prompted. USB 1.1 (OHCI) is sufficient. |
-| Display → Screen | Choose **VMSVGA** and leave **3D Acceleration** unchecked. Set video memory to **64 MB** for the original Xfce edition or **128 MB** for the other three editions. |
-| Network → Adapter 1 | Choose **NAT** and the **Intel PRO/1000 MT Desktop (82540EM)** adapter. Check **Cable Connected**. |
+| All four editions | At the sign-in screen, enter `desktop` and press **Enter**. Type `OpenSesame` and press **Enter** again. |
 
-5. **Save the settings.** Click **OK**. Your VM is now ready to start.
-6. **Start the VM.** In VirtualBox Manager, select the OpenBSD VM you just created and click **Start**.
-7. **Sign in as `desktop`.** Enter the password listed under [Sign in and change the passwords](#sign-in-and-change-the-passwords) and press **Enter**. Password fields can stay blank while you type. The initial keyboard layout is US English.
+The initial passwords are public. Change them on your own copy. For the Xfce and GNOME editions, press **Alt+F2**, type `xterm` and press **Enter**. For Plasma, press **Alt+Space**, type `Konsole` and press **Enter**. For cwm, press **Super+Enter**. **Super** is the Windows key on a PC keyboard or the Command key on a Mac keyboard.
 
-## Recommended desktop settings
+In the terminal, press **Enter** after each command or password. When you type a password, the terminal shows no characters. The initial keyboard layout is US English.
 
-**GNOME only.** When the OpenBSD VM locks after sitting idle, it can accept the correct password and take you straight back to the lock screen. We recommend turning off automatic screen blanking after your first sign-in so the display stays on while the VM is idle.
-
-Open **Settings → Power**, select **Power Saving** if that tab is shown, and turn off **Automatic Screen Blank**.
-
-## Sign in and change the passwords
-
-| Account | Public initial password | Purpose |
-| --- | --- | --- |
-| `desktop` | `OpenSesame` | Graphical login and everyday work |
-| `root` | `CheckOut_TheCrumbs.org` | System administration through `su -` |
-
-In a terminal, run `passwd` to change the desktop password. Then run `su -`, enter the initial root password, and run `passwd` again to set your own root password. Type `exit` to return to the desktop account. Do this before enabling incoming network access.
+1. Type `passwd` to change your own password. If asked for the current password, enter `OpenSesame`. Enter your new password twice.
+2. Type `su -` to switch to the administrator account, `root`. Enter the initial administrator password, `CheckOut_TheCrumbs.org`.
+3. Type `passwd` again. Enter the new administrator password twice.
+4. Type `exit` to return to your everyday account.
 
 ## Using your edition
 
 ### Xfce
 
-Open the applications menu on the panel. Thunar manages files. **Alt+F2** opens the launcher, where you can type `xterm`. Use the logout menu to shut down.
+Open the applications menu on the panel to start a program. Use **Thunar** to browse your files. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-The original Xfce disk was tested in VirtualBox 7.2.22 on FreeBSD 15 and Ubuntu 24.04 hosts. The Ubuntu check signed in through xenodm, opened an interactive xterm, fetched data over HTTPS, and rebooted back to the greeter. Its ZIP is about **1.49 GB**. The extracted VDI initially occupies about **4.4 GB** and can grow to **16 GiB**. [Original release and offline instructions.](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-xfce-public-45953251746-1)
+Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.4 GB** on your computer. OpenBSD sees a **16 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-xfce-public-45953251746-1)
 
-![The original OpenBSD Xfce desktop running in VirtualBox 7.2.22](images/xfce.png)
-
-[VirtualBox verification run](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/46039718550)
+![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-xfce-public-45953251746-1/desktop.png)
 
 ### GNOME
 
-Press **Super** (the Windows or Command key sent to the guest) for the Activities overview. Start typing an application name to find it. **Files** opens your home folder. Search for **Tour** for a guided introduction. The system menu at the top right contains the power controls.
+Press **Super** (the Windows or Command key) to open the Activities overview. Start typing an application name to find it. **Files** opens your home folder. Search for **Tour** for a guided introduction. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-GNOME Shell `49.10p2`. The extracted VDI initially occupies **7.1 GB** on the host and can grow to **48 GiB**. Use **6 GiB** for GNOME. At **4 GiB**, the greeter appeared, but the user’s GNOME Shell did not start within the five-minute check. [Release files and verification report.](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1)
+GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1)
 
 ![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-gnome-46052866705-1/desktop.png)
 
 ### KDE Plasma
 
-Use the application launcher on the panel or press **Alt+Space** to search. **Dolphin** manages files, **Konsole** opens a terminal, and **System Settings** controls the desktop’s appearance.
+Click the application launcher on the panel or press **Alt+Space** and type the name of a program. **Dolphin** manages your files. **Konsole** opens a terminal. To change the appearance of the desktop, open **System Settings**.
 
-Plasma Workspace `6.7.5`. The extracted VDI initially occupies **10.6 GB** on the host and can grow to **48 GiB**. At **4 GiB**, one test reached the desktop and another showed the wallpaper without its panel. Use **6 GiB** for Plasma. [Release files and verification report.](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1)
+Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1)
 
 ![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-plasma-46052053042-1/desktop.png)
 
 ### cwm
 
-Press **Super+P**, type a program name, and press **Enter**. The bottom panel shows open windows, the notification area, and the clock. Conky displays CPU, memory, and disk usage. The active window has a thin muted-gold border. **Super+F1** opens the shortcut guide inside the VM. To unlock, press **Space**, type the desktop password, and press **Enter**.
+Press **Super+P**, type a program name, and press **Enter**. **Super** is the Windows or Command key. The bottom panel shows open windows, the notification area, and the clock. The system monitor shows processor load, memory use and disk usage. The active window has a thin muted-gold border. **Super+F1** opens the shortcut guide inside the VM. After you lock the screen, press **Space** to bring up the password prompt. Type your desktop password and press **Enter**.
 
 | Shortcut | Action |
 | --- | --- |
-| Super+Enter / Super+T | Open xterm / open or reattach tmux |
-| Super+E / Super+M | Open PCManFM-Qt / Midnight Commander |
-| Super+B / Super+L | Open Firefox / lock the screen |
-| Print Screen | Save a PNG to `~/Pictures/Screenshots` |
-| Alt+Tab / Alt+Shift+Tab | Cycle windows forward / backward |
-| Super+F / Super+W | Toggle full screen / close the active window |
-| Super+1 through Super+4 | Show a workspace |
-| Super+Shift+1 through Super+Shift+4 | Move the active window to a workspace |
-| Super+Shift+Q | Log out to the greeter |
+| Super+Enter | Open an xterm terminal. |
+| Super+T | Start a tmux session or return to the existing session. |
+| Super+E | Open the PCManFM-Qt file manager. |
+| Super+M | Open Midnight Commander. |
+| Super+B | Open Firefox. |
+| Super+L | Lock the screen. |
+| Print Screen | Save a screenshot in `~/Pictures/Screenshots`. |
+| Alt+Tab | Switch to the next window. Hold **Shift** to go back. |
+| Super+F | Switch the active window to full screen or back. |
+| Super+W | Close the active window. |
+| Super+1 through Super+4 | Show a workspace. |
+| Super+Shift+1 through Super+Shift+4 | Move the active window to a workspace. |
+| Super+Shift+Q | Log out and return to the sign-in screen. |
 
-The window manager is part of the OpenBSD 8.0 base system. The extracted VDI initially occupies **6.4 GB** on the host and can grow to **48 GiB**. [Release files and verification report.](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1)
+OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1)
 
 ![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-cwm-46047375931-1/desktop.png)
 
-### Shut down or troubleshoot
+## Shut down your virtual machine
 
-Use the desktop’s power menu when available. From any edition, run `su -` in a terminal, enter the root password, then run `shutdown -p now`. Wait until VirtualBox reports **Powered Off** before copying a disk. Your next start retains your files and settings.
+Save your work. If the desktop offers **Shut Down** or **Power Off**, choose that option. You can also shut down any edition from a terminal.
+
+1. Type `su -` and press **Enter**.
+2. Enter the `root` password and press **Enter**.
+3. Type `shutdown -p now` and press **Enter**.
+
+Wait until VirtualBox Manager shows **Powered Off** before you copy the disk or change the machine’s settings. To use the desktop again, select the machine and click **Start**. Your files and settings are on the virtual disk.
+
+## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| In GNOME, GTK apps such as Console or Files show a completely black rectangle instead of their main window. | Try the following workaround.<br><br>Press **Alt+F2** to open **Run a Command**. Type `xterm` and press **Enter**.<br><br>If you prefer `nano` to `vi` or `mg`, run `su root -c "pkg_add nano"` to install it. Enter the root password when prompted.<br><br>Run `mkdir -p ~/.config/autostart` to create the autostart directory, then run `cd ~/.config/autostart` to enter it.<br><br>In that directory, use a text editor to create `gtk-cairo.desktop` with these lines.<pre><code>[Desktop Entry]&#10;Type=Application&#10;Name=Use Cairo for GNOME apps&#10;Exec=dbus-update-activation-environment GSK_RENDERER=cairo&#10;OnlyShowIn=GNOME;</code></pre>Save the file and reboot. |
-| No bootable medium, or an installer starts | Attach the extracted VDI to AHCI port 0, keep the optical drive empty, and leave **UEFI** unchecked. |
-| The VM is taking a long time to boot | The VM may be paused. In the VM window, open the **Machine** menu. If **Pause** is checked, select it to clear the check mark and resume booting. The VM may pause more than once during startup, so repeat this step if it happens again. |
-| If the screen stays black or the desktop fails to appear after login | Check the graphics controller, video memory, 3D setting, and the edition’s RAM. Try changing the graphics controller to **VBoxVGA**. |
-| The mouse is captured | Select USB Tablet. The Host key shown at the bottom of the VM window releases captured input. |
-| Login fails | Check capitalization and the US keyboard layout. The root password contains both an underscore and a period. |
-| No network | Recheck NAT, the Intel adapter model, and Cable Connected. |
-| VirtualBox reports a duplicate disk UUID | Use VirtualBox’s **Clone** command when making an independent copy of an already registered VM. |
+| VirtualBox reports that it found no bootable medium, or an installer starts. | Power off the machine. In **Settings → Storage**, check that the extracted `.vdi` is on SATA port 0 and the optical drive is empty. In **System → Motherboard**, leave **UEFI** unchecked. |
+| Startup appears to have stalled. | In the virtual machine’s **Machine** menu, look for a check mark next to **Pause**. If you see one, click **Pause** to resume. VirtualBox can pause more than once during startup. |
+| The screen stays black or the desktop never appears after you sign in. | Check the memory and processor count for your edition. With the machine off, open **Settings → Display → Screen**. Check the video memory and turn off **3D Acceleration**. If the problem persists with **VMSVGA**, try **VBoxVGA**. |
+| GNOME accepts your password after the screen locks, then immediately locks again. | Once you reach the desktop, open **Settings → Power**. Under **Power Saving** (if shown), turn off **Automatic Screen Blank**. The screen will stay on while the machine is idle. |
+| GNOME opens a black window when you start Files, Console or another GTK application. | Try the [GNOME workaround below](#black-application-windows-in-gnome). |
+| You cannot move the pointer out of the virtual machine. | Press the **Host** key shown at the bottom of the window. With the machine off, choose **USB Tablet** in **Settings → System → Motherboard → Pointing Device**. |
+| OpenBSD rejects a password. | Check **Caps Lock**. The initial keyboard layout is US English. The initial `root` password includes an underscore and a period. |
+| The desktop has no Internet access. | In **Settings → Network → Adapter 1**, enable the adapter, choose **NAT**, select **Intel PRO/1000 MT Desktop (82540EM)** and check **Virtual Cable Connected**. |
+| VirtualBox says another disk has the same UUID. | VirtualBox already knows a disk with the same identifier. To create a second machine with an independent disk, select the original machine in VirtualBox Manager and use **Clone**. Choose a full clone. |
+
+### Black application windows in GNOME
+
+When GNOME draws the desktop normally but some applications display a black rectangle, try having those applications use the Cairo graphics library.
+
+1. Press **Alt+F2**, type `xterm` and press **Enter**.
+2. In the terminal, run `mkdir -p ~/.config/autostart`. Then run `cd ~/.config/autostart`.
+3. Create a text file named `gtk-cairo.desktop` in that directory. You can use `vi` or `mg`. If you prefer Nano, run `su root -c "pkg_add nano"`, enter the root password and then run `nano gtk-cairo.desktop`.
+4. Enter these five lines, save the file and close the editor.
+
+   ```ini
+   [Desktop Entry]
+   Type=Application
+   Name=Use Cairo for GNOME apps
+   Exec=dbus-update-activation-environment GSK_RENDERER=cairo
+   OnlyShowIn=GNOME;
+   ```
+
+5. Restart OpenBSD and sign in again. Open the application that previously showed a black window.
 
 ## About the Author
 
@@ -142,7 +189,9 @@ On the Ubuntu build host, QEMU presents a virtual amd64 computer to OpenBSD and 
 
 Once the installed system boots, two OpenBSD tools take over. `syspatch` applies available signed binary fixes to the base system. `pkg_add` obtains the selected desktop and applications from the OpenBSD 8.0 package collection. An X server, a window manager, and a desktop suite can therefore have different origins even when they appear on the same screen. Xenocara and cwm arrive with the system. GNOME Shell, Plasma Workspace, and Firefox arrive as packages. [Package installation script](guest/packages.sh)
 
-The original **Xfce** download has its own history. Its public ZIP was made by refreshing the accounts and documentation on the existing installed disk. Its fresh-install recipe is still available in the repository. When the other three editions were added, the project downloaded that same ZIP, checked the ZIP and VDI hashes, and booted a copy in VirtualBox 7.2.22. That exercise tested the disk early readers had actually downloaded. [Xfce refresh workflow](.github/workflows/refresh.yml) · [Verification of the published ZIP](.github/workflows/legacy-proof.yml)
+The original **Xfce** disk has its own history. To prepare that release, the project reset the accounts on an existing installation, collected an inventory and packaged the disk in a ZIP file. The same installation ran on FreeBSD 15 and Ubuntu 24.04 hosts with VirtualBox 7.2.22. The Ubuntu test downloaded that public ZIP, verified the archive and disk hashes, signed in through xenodm, opened a terminal, fetched data over HTTPS and rebooted. [Original VirtualBox test](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/46039718550) · [Original screenshot](images/xfce.png)
+
+The distinction between two workflows matters here. [Resetting the passwords](.github/workflows/refresh.yml) boots a temporary overlay and exports a new disk with freshly salted password hashes. [Repackaging the download](.github/workflows/release-zips.yml) keeps the existing VDI byte for byte. A change to the instructions calls for the second operation.
 
 #### What must finish before the power goes off
 
@@ -156,24 +205,28 @@ After a clean shutdown, `qemu-img convert` reads the overlay and its backing dis
 
 The next machine runs **VirtualBox 7.2.22**. It cold-boots an independent copy of the exported VDI. Even registering a disk can update its VDI header. Using a copy lets the test log in, create files, and reboot while the original retains its release checksum. A temporary SSH connection forwarded through the host’s loopback address lets the verifier inspect the guest. The virtual keyboard delivers the keystrokes, and the virtual monitor shows what a person at the console would see. [VirtualBox configuration](editions/vbox.py) · [Desktop verifier](editions/check.py)
 
-Consider Plasma. The verifier types the public account and password at the graphical greeter. It looks for `kwin_x11`, the window manager, and `plasmashell`, which supplies the workspace. Both must belong to `desktop`. It then asks X11 whether a panel window has appeared. A wallpaper can already be visible while that panel is still missing. Inside the session, the verifier opens an xterm and types `tty` and `id -un` into it, redirecting the output to a temporary file. SSH reads back the result. On the published disk the terminal reported `/dev/ttyp1` and the account was `desktop`. The device name is assigned at runtime. What matters is that keystrokes delivered to a graphical window reached that user’s shell.
+Consider Plasma. The verifier types the public account and password at the graphical greeter. It looks for `kwin_x11`, the window manager, and `plasmashell`, which supplies the workspace. Both must belong to `desktop`. It then asks X11 whether a panel window has appeared. A wallpaper can already be visible while that panel is still missing. Inside the session, the verifier opens an xterm and types `tty` and `id -un` into it, redirecting the output to a temporary file. SSH reads back the result. In the original Plasma test the terminal reported `/dev/ttyp1` and the account was `desktop`. The device name is assigned at runtime. What matters is that keystrokes delivered to a graphical window reached that user’s shell.
 
-The same full test checks the address on `em0`, the default route, and an HTTPS fetch from the OpenBSD mirror. It requests a reboot, waits for `kern.boottime` to change, and finds the graphical greeter again. The cwm edition also has to open and close PCManFM-Qt with cwm shortcuts and lock and unlock the session. The original Xfce verifier has its own path through xenodm, the Xfce processes, a visible interactive xterm, networking, and a second boot. [Original Xfce verifier](verify_desktop.py)
+The same full test checks the address on `em0`, the default route, and an HTTPS fetch from the OpenBSD mirror. It requests a reboot, waits for `kern.boottime` to change, and finds the graphical login window again. After this second boot, the verifier asks OpenBSD to run `shutdown -p now` and waits for VirtualBox to report **Powered Off**. If the guest stalls, the test fails before the host cleans up the machine. The cwm edition also has to open and close PCManFM-Qt with cwm shortcuts and lock and unlock the session. The Xfce test types the username and password into xenodm, checks the Xfce panel and window manager, and opens an xterm in the signed-in desktop. A command in that terminal reports its user name and terminal device. The test also checks that X11 can see the terminal window. [Original Xfce verifier](verify_desktop.py)
 
-Memory trials explain the settings at the top of this README. At 4 GiB, GNOME reached the greeter but failed to start the user’s shell within the test window. One Plasma trial reached the desktop at 4 GiB, while another displayed the wallpaper without its panel. Both editions completed the full interactive test at 6 GiB. These observations explain the 6 GiB recommendation for these images. They also show how much a test can miss if it stops at the first attractive screen. [GNOME results](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-gnome-46052866705-1) · [Plasma results](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-plasma-46052053042-1)
+The memory trials explain why the download table recommends **6144 MB** for both GNOME and Plasma. At **4096 MB**, GNOME reached the login window but failed to start GNOME Shell for the desktop account within five minutes. One Plasma trial reached the desktop at **4096 MB**. Another displayed the wallpaper without the panel. Both editions passed the full interactive test at **6144 MB**.
+
+The original automated VirtualBox tests used **VBoxVGA** with **128 MB** of video memory. In the [December 11 test of all four disks](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48837030144), each desktop passed the login, terminal, networking and reboot checks using **VMSVGA**. Xfce used **64 MB** of video memory and the other desktops used **128 MB**. The hardware settings belong to the virtual machine you create on your computer. Changing those settings leaves the downloaded disk untouched until VirtualBox opens it.
 
 ### Reading the disk from inside OpenBSD
 
-The Plasma download is 2.45 GB across two compressed parts. Extract it and the VDI occupies 10,604,446,208 bytes on the host. Boot it and OpenBSD sees a **48 GiB disk**. All three measurements are right. The download is measured in decimal GB (one billion bytes each). The disk capacity is measured in binary GiB (1,073,741,824 bytes each). The dynamically allocated VDI grows as the guest writes to previously unallocated blocks. The virtual capacity is the address space the controller presents to OpenBSD. The original Xfce disk has 16 GiB of virtual capacity. GNOME and cwm use the same 48 GiB capacity as Plasma.
+Consider the three different sizes of the Plasma disk. The download table gives the combined size of its compressed parts. Extract the archive and the VDI occupies 10,604,446,208 bytes on your computer. Boot it and OpenBSD sees a **48 GiB disk**. All three measurements are right. The download is measured in decimal GB (one billion bytes each). The disk capacity is measured in binary GiB (1,073,741,824 bytes each). The dynamically allocated VDI grows as the guest writes to previously unallocated blocks. The virtual capacity is the address space the controller presents to OpenBSD. The Xfce disk has 16 GiB of virtual capacity. GNOME and cwm use the same 48 GiB capacity as Plasma.
 
-Inside that disk is a master boot record (MBR) with an OpenBSD partition. An OpenBSD *disklabel* subdivides that space into swap and the filesystems mounted at `/`, `/tmp`, `/var`, `/usr`, `/usr/local`, and `/home`. This becomes practical when an application installer reports that it has run out of space. Most packaged applications live under `/usr/local`. In the Plasma test, that filesystem had 12.4 GiB available, while the root filesystem had 1.7 GiB. Asking `df -h /` whether Firefox will fit is like asking the ground-floor tenant how much room is left in the attic. [OpenBSD disk setup](https://www.openbsd.org/faq/faq14.html)
+The installer uses the whole virtual disk, leaves it unencrypted, sets the time zone to UTC and derives the system name from the edition. For example, `hostname` prints `obsd-xfce` on the Xfce installation. Changing the display name in VirtualBox Manager has no effect on that name inside OpenBSD.
+
+Inside that disk is a master boot record (MBR) with an OpenBSD partition. An OpenBSD *disklabel* subdivides that space into 512 MiB of swap and the filesystems mounted at `/`, `/tmp`, `/var`, `/usr`, `/usr/local`, and `/home`. This becomes practical when an application installer reports that it has run out of space. Most packaged applications live under `/usr/local`. In the Plasma test, that filesystem had 12.4 GiB available, while the root filesystem had 1.7 GiB. Asking `df -h /` whether Firefox will fit is like asking the ground-floor tenant how much room is left in the attic. [OpenBSD disk setup](https://www.openbsd.org/faq/faq14.html)
 
 ```sh
 df -h / /usr/local /home
 mount
 ```
 
-The first command selects the filesystems containing those paths. The second shows their device names and mount options. In a root shell, `disklabel sd0` shows the partition boundaries, including swap, which never appears in `df`. On a running system, `syspatch -l` lists installed base patches and `pkg_info` lists installed packages. For maintenance, root runs `syspatch` for the base system and `pkg_add -u` for packages, following any reboot instructions from `syspatch`.
+The first command selects the filesystems containing those paths. The second shows their device names and mount options. In a root shell, `disklabel sd0` shows the partition boundaries, including swap, which never appears in `df`. On a running system, `syspatch -l` lists installed base patches and `pkg_info` lists installed packages. For maintenance, root runs `syspatch` for the base system and `pkg_add -u` for packages, following any reboot instructions from `syspatch`. The package mirror is recorded in `/etc/installurl`. Before updating, shut down the machine and back up the machine folder and the attached VDI. A snapshot on the same physical drive will disappear along with the drive if it fails.
 
 ### From the login window to the four desktops
 
@@ -200,17 +253,34 @@ The Print Screen binding points to another small script. It creates the screensh
 
 ### Hardware, networking, and the identity of a copy
 
-A VDI carries the installed operating system. VirtualBox supplies the virtual motherboard and attached devices. Legacy BIOS starts the bootloader, the AHCI controller exposes the disk as `sd0`, and OpenBSD recognizes the emulated Intel Ethernet adapter as `em0`. A USB tablet reports absolute positions, so the host can point at a particular spot in the guest. This works with OpenBSD’s own input support. OpenBSD has no Oracle Guest Additions, so file transfers use a network service and the guest controls the available display resolutions. [VirtualBox 7.2 User Guide](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/)
+A VDI carries the installed operating system. VirtualBox supplies the virtual motherboard and attached devices. Legacy BIOS starts the bootloader, the AHCI controller exposes the disk as `sd0`, and OpenBSD recognizes the emulated Intel Ethernet adapter as `em0`. A USB tablet reports absolute positions, so the host can point at a particular spot in the guest. This works with OpenBSD’s own input support. OpenBSD has no Oracle Guest Additions. Shared folders, automatic screen resizing, drag and drop, and clipboard sharing through those additions are unavailable. Use a network service to transfer files. To change the desktop resolution, choose one of the modes offered by the guest’s display driver in the desktop’s display settings. [VirtualBox 7.2 User Guide](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/)
 
 OpenBSD reads `inet autoconf` from `/etc/hostname.em0`. VirtualBox’s NAT supplies a lease and handles outgoing traffic. In the published Plasma test, `ifconfig em0` showed `10.0.2.15` and `route -n get default` showed `10.0.2.2` as the gateway. That address belongs to the guest’s virtual network. Incoming SSH requires a deliberate forwarding rule or a different network configuration. The build removes its saved lease and SSH host keys. Each copy requests a lease and generates its own server keys. Two guests on separate VirtualBox NAT networks can legitimately receive the same private IP address. The `desktop` account belongs to `wheel` for local administration through `su -`. Direct root SSH login is disabled.
 
 ### Checking the copy you downloaded
 
-For GNOME, Plasma, and cwm, `SHA256SUMS-downloads.txt` identifies each compressed volume. With all volumes and that file in one directory, Linux can check them with `sha256sum -c SHA256SUMS-downloads.txt`. FreeBSD or OpenBSD can print a file’s digest with `sha256 filename`, macOS with `shasum -a 256 filename`, and Windows PowerShell with `Get-FileHash filename -Algorithm SHA256`. Compare all 64 hexadecimal digits with the matching entry. The original Xfce ZIP has a [separate ZIP checksum](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-xfce-public-45953251746-1/OpenBSD-8.0-Xfce-amd64.zip.sha256).
+Each release contains two sets of SHA-256 checksums. Download `SHA256SUMS-downloads.txt` from the same **Assets** list as the archive to check the compressed download. After extraction, use `SHA256SUMS` to check the virtual disk. **Check the disk before attaching it to VirtualBox.** Opening the VDI can change its header, and the guest will write to the disk as soon as it boots.
 
-Every archive contains `SHA256SUMS` for the extracted VDI. Check it **before the first boot**, while your copy still has the published bytes. The newer releases also include `PACKAGES.txt` for exact package versions, `verification.txt` for the full test, and, for GNOME and Plasma, `4096-MiB.txt` for the shorter login trial. The three screenshots show the greeter, desktop, and terminal as seen by the virtual monitor. `IMAGE-INFO.txt` connects those observations to a source commit, build runs, disk size, and hash. The original Xfce inventory is included with its ZIP. These download hashes establish that your files match this project’s release. The OpenBSD signature at the start of the build authenticates the upstream installer.
+For example, to check the Xfce download on OpenBSD or FreeBSD, open a terminal in the folder containing the ZIP file and run the first command below. After extracting the archive, open a terminal in the folder containing the VDI and run the second command.
 
-For maintainers following the numbered releases, **Prepare desktop packages** produces an edition-specific checkpoint retained for two days. The release workflow accepts that run ID or selects the newest available matching checkpoint on `main`. It verifies the original VDI’s hash after testing, tests the archive, hashes the VDI streamed back out of it, and compares each uploaded asset’s size and SHA-256 with the local file before publishing. A later build can receive newer packages. To identify exactly what ran in a particular release, start with that release’s inventory and report. [Preparation workflow](.github/workflows/prepare.yml) · [Release workflow](.github/workflows/release.yml) · [Packaging script](editions/package.sh)
+```sh
+sha256 OpenBSD-8.0-Xfce-amd64.zip
+sha256 OpenBSD-8.0-Xfce-amd64.vdi
+```
+
+For another edition, substitute its actual filenames. If the archive spans several files, check every numbered part as well as the final `.zip`. Compare all 64 hexadecimal digits for each file with the matching entry in its checksum list. If the numbers differ, download the affected part again before you use the disk.
+
+On Linux, `sha256sum -c SHA256SUMS-downloads.txt` checks the whole download. Run `sha256sum -c SHA256SUMS` in the folder containing the extracted disk. On macOS, use `shasum -a 256` followed by the filename. In Windows PowerShell, use `Get-FileHash` followed by the filename and `-Algorithm SHA256`.
+
+The ZIP contains the installed disk, `START-HERE.txt`, `SHA256SUMS`, `IMAGE-INFO.txt`, `LICENSE` and `THIRD-PARTY-NOTICES.txt`. On the release page, `PACKAGES.txt` lists installed package versions, and `verification.txt` records the desktop test. The three screenshots show the login window, the desktop and a terminal. When the workflow runs a separate trial at 4096 MB, it records the result in `4096-MB.txt`. The download checksums establish that the copies you received match this project’s release. OpenBSD’s signature authenticates the installer that started the process.
+
+### Maintaining the downloads
+
+For a fresh Xfce installation, [Build OpenBSD Xfce for VirtualBox](.github/workflows/build.yml) uses a 16 GiB disk and stores an installation checkpoint for a day if a build fails after the package stage. To check a published Xfce archive in VirtualBox without changing the release, give its tag to the [Xfce verification workflow](.github/workflows/legacy-proof.yml).
+
+For GNOME, Plasma and cwm, [Prepare desktop packages](.github/workflows/prepare.yml) retains an edition-specific checkpoint for two days. The [release workflow](.github/workflows/release.yml) accepts that run’s identifier or selects the most recent matching checkpoint on `main`. A later build can receive newer packages. The inventory and test report tell you what the builder actually installed and tested.
+
+For a new guide or archive format, the [VirtualBox test workflow](.github/workflows/repackage.yml) starts with the releases recorded in [the edition list](collection/editions.json). The [ZIP release workflow](.github/workflows/release-zips.yml) retrieves the successful test and verifies the disk’s name, SHA-256 and hardware settings against its record. The [packaging script](collection/package.sh) checks the ZIP and compares the SHA-256 of the disk extracted from it with the original. The [publication script](collection/publish.sh) checks the uploads before opening the release. A [final check](collection/audit.py) downloads the same files a reader receives and verifies the disk’s SHA-256 again. These checks protect against two separate mistakes. A perfectly readable ZIP can contain the wrong disk. A correct archive can be missing a part on the download page.
 
 ### License
 
