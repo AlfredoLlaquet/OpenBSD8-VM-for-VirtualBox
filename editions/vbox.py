@@ -19,7 +19,15 @@ class Keyboard:
         # The guest must turn off the machine before the host cleans up.
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
-            settings = vbox("showvminfo", self.name, "--machinereadable").stdout.splitlines()
+            try:
+                settings = vbox("showvminfo", self.name, "--machinereadable").stdout.splitlines()
+            except subprocess.CalledProcessError as error:
+                # The guest can release its console while VirtualBox is reading
+                # its state. Retry only that brief transition.
+                if "VBOX_E_INVALID_OBJECT_STATE" not in (error.stderr or ""):
+                    raise
+                time.sleep(2)
+                continue
             state, = [line.split("=", 1)[1].strip('"') for line in settings if line.startswith("VMState=")]
             if state == "poweroff":
                 return
