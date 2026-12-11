@@ -159,3 +159,5 @@ Each link names one tracked file relative to the repository root.
 | [`guest/cwm/home/.config/zathura/zathurarc`](guest/cwm/home/.config/zathura/zathurarc) | Sets the document viewer’s general, status bar, and input bar colors and its font. |
 
 The `collection/audit.py` script downloads every published ZIP part without signing in. It checks all six filenames, the download checksums, both copies of the guide and image information, and the extracted disk against its recorded SHA-256. The ZIP release workflow must pass this public download check.
+
+The ZIP release for xfce uses the repeated VirtualBox check from [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328). Wait for a successful shutdown result before packaging the original disk.
