@@ -154,3 +154,5 @@ Use the original release files and verify their SHA-256 checksums. Test only a d
 After proving a second boot, require OpenBSD to shut itself down. The test in `editions/vbox.py` waits for VirtualBox to report Powered Off before cleanup. The edition checks in `editions/check.py` and `editions/legacy-proof.py` use the guest administrator account to request shutdown.
 
 OpenBSD shut down its Xfce test copy while VirtualBox still held the console lock. Retry only the temporary invalid-object-state response from VirtualBox until the machine state is readable. Other errors still fail the test.
+
+Added `collection/guide.py` for the offline instructions, `collection/package.sh` for six-file ZIP archives, `collection/publish.sh` to check the uploaded files, and `collection/audit.py` to test the unsigned public download against the original disk. The workflow in `.github/workflows/release-zips.yml` requires a successful VirtualBox test of each edition before publication.
