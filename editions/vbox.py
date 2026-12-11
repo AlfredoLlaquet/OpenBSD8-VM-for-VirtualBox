@@ -33,7 +33,7 @@ class Keyboard:
 
 
 @contextlib.contextmanager
-def machine(disk, system, memory, temp, port, evidence):
+def machine(disk, system, memory, temp, port, evidence, *, video_memory=128):
     # Register only an independent copy. VirtualBox can update the VDI header
     # of even an immutable parent when it first registers a qemu-img export.
     copy = temp / "desktop-test.vdi"
@@ -44,7 +44,7 @@ def machine(disk, system, memory, temp, port, evidence):
          "--basefolder", temp / "machines")
     try:
         vbox("modifyvm", name, "--memory", memory, "--cpus", "2", "--ioapic", "on", "--firmware", "bios",
-             "--graphicscontroller", "vboxvga", "--vram", "128", "--accelerate-3d", "off",
+             "--graphicscontroller", "vmsvga", "--vram", video_memory, "--accelerate-3d", "off",
              "--usb-ohci", "on", "--mouse", "usbtablet", "--nic1", "nat", "--nictype1", "82540EM",
              "--cableconnected1", "on", "--natpf1", f"check,tcp,127.0.0.1,{port},,22",
              "--boot1", "disk", "--boot2", "none", "--boot3", "none", "--boot4", "none")

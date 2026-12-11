@@ -141,3 +141,12 @@ Each link names one tracked file relative to the repository root.
 | [`guest/cwm/home/.config/qt6ct/qt6ct.conf`](guest/cwm/home/.config/qt6ct/qt6ct.conf) | Selects the Qt 6 application style, icon theme, and dialog setting. |
 | [`guest/cwm/home/.config/tint2/tint2rc`](guest/cwm/home/.config/tint2/tint2rc) | Defines the bottom panel, task buttons, system tray, and clock. |
 | [`guest/cwm/home/.config/zathura/zathurarc`](guest/cwm/home/.config/zathura/zathurarc) | Sets the document viewer’s general, status bar, and input bar colors and its font. |
+
+## December 11, 2026 — Test the existing disks before packaging them
+
+Use the original release files and verify their SHA-256 checksums. Test only a disposable copy with the settings readers will enter in VirtualBox. Keep the results and the unchanged disk's SHA-256 checksum together so a different disk cannot inherit the report.
+
+- `.github/workflows/repackage.yml` runs the requested checks on development.
+- `collection/editions.json` lists the original download, checksums and hardware settings for each desktop.
+- `collection/refresh.py` authenticates the download and compares the disk before and after the test.
+- `collection/verify.sh` selects the appropriate VirtualBox checks, runs them and checks the results.

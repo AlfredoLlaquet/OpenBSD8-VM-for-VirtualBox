@@ -120,7 +120,11 @@ def verify(guest, monitor, temporary, evidence, password, deadline):
     root = checked(guest.root("id -u", timeout=45), "Authenticating the root password")
     if root != "0":
         raise RuntimeError("The root password did not produce a root shell")
-    report.append("Both published passwords authenticated: desktop through SSH; root through su.")
+    report.append("Both published passwords worked. SSH accepted the desktop password and su accepted the root password.")
+    packages = checked(guest.run("PATH=/bin:/sbin:/usr/bin:/usr/sbin pkg_info -q", timeout=60), "Listing installed packages")
+    if not packages:
+        raise RuntimeError("The Xfce package inventory is empty.")
+    (evidence / "PACKAGES.txt").write_text("\n".join(sorted(packages.splitlines())) + "\n")
     log("Checking for the xenodm login window")
     try:
         report.append(checked(guest.root(GREETER, timeout=200), "Checking xenodm"))
@@ -144,6 +148,8 @@ def verify(guest, monitor, temporary, evidence, password, deadline):
         except (OSError, subprocess.TimeoutExpired):
             detail = "SSH could not read desktop's ~/.xsession-errors."
         raise RuntimeError(f"{failure}\n{detail[:3500]}") from None
+    time.sleep(3)
+    monitor.screenshot(temporary / "desktop.ppm", evidence / "desktop.png")
     work = checked(guest.run("mktemp -d /tmp/desktop-proof.XXXXXXXX"), "Creating guest work directory")
     title = "OpenBSD desktop verification"
     command = shlex.join(["/usr/X11R6/bin/xterm", "-T", title, "-geometry", "65x8+48+85",
@@ -154,7 +160,7 @@ def verify(guest, monitor, temporary, evidence, password, deadline):
              f'| grep -F {shlex.quote(title)} && cat {shlex.quote(work)}/passed')
     report.append(wait_for("Checking the visible terminal and its interactive shell",
                            lambda: guest.run(proof), phase(90)))
-    monitor.screenshot(temporary / "desktop.ppm", evidence / "desktop.png")
+    monitor.screenshot(temporary / "terminal.ppm", evidence / "terminal.png")
     report.append(wait_for("Checking guest networking and outbound HTTPS",
                            lambda: guest.run(NETWORK, timeout=35), phase(120)))
 

@@ -1,0 +1,55 @@
+{
+  "xfce": {
+    "name": "OpenBSD 8.0 with Xfce",
+    "memory": 3072,
+    "processors": 2,
+    "efi": false,
+    "graphics": "VMSVGA",
+    "video": 64,
+    "os": "OpenBSD",
+    "original": "openbsd-8.0-xfce-public-45953251746-1",
+    "parts": {
+      "OpenBSD-8.0-Xfce-amd64.zip": "5b9de61396cd0fa1ae10be1c6ad7a069fdcee008505a2350a6f2e134644616cb"
+    }
+  },
+  "gnome": {
+    "name": "OpenBSD 8.0 with GNOME",
+    "memory": 6144,
+    "processors": 2,
+    "efi": false,
+    "graphics": "VMSVGA",
+    "video": 128,
+    "os": "OpenBSD",
+    "original": "openbsd-8.0-gnome-46052866705-1",
+    "parts": {
+      "OpenBSD-8.0-GNOME-amd64.7z.001": "29d95b39c9b04adfcabe5a8fb00f3ef374fc15e8088341574e083fd4cc71b482"
+    }
+  },
+  "plasma": {
+    "name": "OpenBSD 8.0 with KDE Plasma",
+    "memory": 6144,
+    "processors": 2,
+    "efi": false,
+    "graphics": "VMSVGA",
+    "video": 128,
+    "os": "OpenBSD",
+    "original": "openbsd-8.0-plasma-46052053042-1",
+    "parts": {
+      "OpenBSD-8.0-Plasma-amd64.7z.001": "67211588d3fc525149392b695b37767d353fe3596a4afcd9d9b6384392fb6ffb",
+      "OpenBSD-8.0-Plasma-amd64.7z.002": "f1450468a69d603e6522629705edb0394edbeba8071cb5dc053d7130f1c2eba6"
+    }
+  },
+  "cwm": {
+    "name": "OpenBSD 8.0 with cwm",
+    "memory": 3072,
+    "processors": 2,
+    "efi": false,
+    "graphics": "VMSVGA",
+    "video": 128,
+    "os": "OpenBSD",
+    "original": "openbsd-8.0-cwm-46047375931-1",
+    "parts": {
+      "OpenBSD-8.0-cwm-amd64.7z.001": "3645f85f8b6f01c6115866ccc9b483461a0e537b49ccb286ba59f025286ee637"
+    }
+  }
+}

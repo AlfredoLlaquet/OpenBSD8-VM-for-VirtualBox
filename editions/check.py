@@ -64,7 +64,11 @@ def processes(programs):
 
 
 def verify(args, guest, keyboard, evidence):
-    record = [f"{args.system} / {args.edition} / {args.memory} MiB / {args.backend}"]
+    record = [f"{args.system} {args.edition} with {args.memory} MB of RAM and 2 processors."]
+    if args.backend == "virtualbox":
+        record.append("VirtualBox 7.2.22, VMSVGA with 128 MB of video memory.")
+    else:
+        record.append("QEMU with an emulated VGA adapter.")
     def save(message):
         record.append(message)
         (evidence / "verification.txt").write_text("\n".join(record) + "\n")

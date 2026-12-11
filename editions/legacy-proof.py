@@ -17,8 +17,11 @@ def main():
         temp = Path(work)
         port = available_port()
         guest = Guest(temp, port, "OpenSesame", "CheckOut_TheCrumbs.org")
-        with machine(disk, "OpenBSD", 3072, temp, port, evidence) as keyboard:
+        with machine(disk, "OpenBSD", 3072, temp, port, evidence, video_memory=64) as keyboard:
             verify(guest, keyboard, temp, evidence, "OpenSesame", time.monotonic() + 1800)
+    report = evidence / "verification.txt"
+    report.write_text("OpenBSD 8.0 with Xfce in VirtualBox 7.2.22, 3072 MB of RAM, "
+                      "2 processors, VMSVGA with 64 MB of video memory.\n" + report.read_text())
 
 
 if __name__ == "__main__":
