@@ -4,7 +4,6 @@ In this file, the agents must maintain the change history, record the decisions 
 
 This repository builds four OpenBSD 8.0/amd64 virtual hard disks. Each starts at a graphical login with one desktop installed. The [README](README.md) is the public setup guide and download index.
 
-
 ## Before launching GitHub Actions
 
 The coordinator must first collect every participant’s current changes, commit and push them to GitHub, and confirm the remote branch contains them. Keep one current recovery section in this file. Before launch, record what is complete, what remains, any unresolved problem, the tests to run and the next step. Add the run number as soon as GitHub assigns it. A successor must be able to resume from the repository. Use documentation-only commits for status updates and rerun only the affected jobs.
@@ -110,6 +109,8 @@ Each link names one tracked file relative to the repository root.
 | [`collection/package.sh`](collection/package.sh) | Creates and tests the ZIP archive, checks the extracted VDI and prepares accompanying download files. |
 | [`collection/publish.sh`](collection/publish.sh) | Prepares the GitHub release notes, uploads the files and verifies the uploaded assets before publication. |
 | [`collection/audit.py`](collection/audit.py) | Downloads the public release parts, checks their hashes and accompanying files, and compares the extracted disk with the tested original. |
+| [`collection/MakeSplitZip.java`](collection/MakeSplitZip.java) | Write split ZIP64 archives directly, including a compressed disk entry larger than 4 GiB. |
+| [`collection/reserve-tag.sh`](collection/reserve-tag.sh) | Reserve each development prerelease tag before packaging. If the branch advances, verify that only documentation changed. |
 
 ### Image construction and original Xfce verification
 
@@ -171,11 +172,6 @@ Each link names one tracked file relative to the repository root.
 The `collection/audit.py` script downloads every published ZIP part without signing in. It checks all six filenames, the download checksums, both copies of the guide and image information, and the extracted disk against its recorded SHA-256. The ZIP release workflow must pass this public download check.
 
 The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328), which passed after the shutdown check learned to wait for VirtualBox to release its console. For GNOME, Plasma and cwm, [run 48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) verified guest shutdown as well as both boots. These tests used copies of the original disks.
-
-
-`collection/MakeSplitZip.java` writes split ZIP64 volumes with the correct offsets even when a compressed disk entry exceeds 4 GiB.
-
-`collection/reserve-tag.sh` reserves each prerelease tag on development before obtaining the disk for packaging. If the branch has advanced, only documentation changes are allowed between the run and its tag.
 
 ## December 11, 2026 — Recovery checkpoint for the desktop collection
 
