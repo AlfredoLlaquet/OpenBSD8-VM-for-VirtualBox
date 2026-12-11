@@ -150,3 +150,5 @@ Use the original release files and verify their SHA-256 checksums. Test only a d
 - `collection/editions.json` lists the original download, checksums and hardware settings for each desktop.
 - `collection/refresh.py` authenticates the download and compares the disk before and after the test.
 - `collection/verify.sh` selects the appropriate VirtualBox checks, runs them and checks the results.
+
+After proving a second boot, require OpenBSD to shut itself down. The test in `editions/vbox.py` waits for VirtualBox to report Powered Off before cleanup. The edition checks in `editions/check.py` and `editions/legacy-proof.py` use the guest administrator account to request shutdown.

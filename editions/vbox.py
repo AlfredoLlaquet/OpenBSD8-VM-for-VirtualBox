@@ -15,6 +15,19 @@ class Keyboard:
     def __init__(self, name):
         self.name = name
 
+    def wait_for_shutdown(self, seconds=180):
+        # The guest must turn off the machine before the host cleans up.
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            settings = vbox("showvminfo", self.name, "--machinereadable").stdout.splitlines()
+            state, = [line.split("=", 1)[1].strip('"') for line in settings if line.startswith("VMState=")]
+            if state == "poweroff":
+                return
+            if state in ("stuck", "aborted", "guru_meditation"):
+                raise RuntimeError(f"OpenBSD did not shut down cleanly. VirtualBox reported {state}.")
+            time.sleep(2)
+        raise TimeoutError("VirtualBox did not reach Powered Off after OpenBSD requested shutdown.")
+
     def key(self, *names):
         codes = {"ret": "1c", "esc": "01", "backspace": "0e", "tab": "0f", "spc": "39", "shift": "2a",
                  "alt": "38", "meta_l": "e0 5b", "f1": "3b", "f2": "3c", "p": "19", "l": "26",
