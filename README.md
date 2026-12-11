@@ -15,7 +15,7 @@ You’ll need [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on a 64-bi
 | OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | — | ZIP in preparation |
 | OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | — | ZIP in preparation |
 | OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | — | ZIP in preparation |
-| OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | — | ZIP in preparation |
+| OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | 1.85 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/OpenBSD-8.0-cwm-amd64.zip) |
 
 > This is the development branch. “ZIP in preparation” means that the public download has not yet passed all checks.
 
@@ -41,6 +41,10 @@ On a **FreeBSD host**, you can extract any edition from a terminal. If you don�
 10. Back in the **Hard Disk Selector**, select that disk and click **Choose**.
 11. **Click Finish.** Your new machine appears in VirtualBox Manager. Leave the machine powered off while you set up its hardware.
 
+The OpenBSD Xfce example shows the existing disk selected. **Finish** is in the lower right corner.
+
+![VirtualBox with the existing OpenBSD Xfce disk selected and Finish visible](docs/virtualbox/choose-existing-disk.png)
+
 ## Configure your virtual machine
 
 1. Select the machine you just created. Click **Settings** and open **Storage**.
@@ -53,6 +57,10 @@ On a **FreeBSD host**, you can extract any edition from a terminal. If you don�
 8. Open **Network → Adapter 1**. Check **Enable Network Adapter**. Choose **NAT** in the **Attached to** list and **Intel PRO/1000 MT Desktop (82540EM)** for **Adapter Type**. Check **Virtual Cable Connected**.
 9. **Click OK** to save the settings and return to VirtualBox Manager.
 
+Here is the storage setup for OpenBSD Xfce. The disk is under **Controller: AHCI**, and the field on the right shows **SATA Port 0**.
+
+![The OpenBSD Xfce disk attached to SATA Port 0](docs/virtualbox/disk-on-sata-port-0.png)
+
 ## Start your virtual machine
 
 Select your machine in VirtualBox Manager and **click Start**. A new window shows the system starting up. Wait for the desktop or sign-in screen. Click inside the window before typing.
@@ -63,7 +71,13 @@ Select your machine in VirtualBox Manager and **click Start**. A new window show
 | --- | --- |
 | All four editions | At the sign-in screen, enter `desktop` and press **Enter**. Type `OpenSesame` and press **Enter** again. |
 
-The initial passwords are public. Change them on your own copy. For the Xfce and GNOME editions, press **Alt+F2**, type `xterm` and press **Enter**. For Plasma, press **Alt+Space**, type `Konsole` and press **Enter**. For cwm, press **Super+Enter**. **Super** is the Windows key on a PC keyboard or the Command key on a Mac keyboard.
+The initial passwords are public. To change them on your copy, first open a terminal.
+
+| Edition | How to open a terminal |
+| --- | --- |
+| Xfce or GNOME | Press **Alt+F2**, type `xterm` and press **Enter**. |
+| KDE Plasma | Press **Alt+Space**, type `Konsole` and press **Enter**. |
+| cwm | Press **Super+Enter**. Super is the Windows key on a PC keyboard or the Command key on a Mac keyboard. |
 
 In the terminal, press **Enter** after each command or password. When you type a password, the terminal shows no characters. The initial keyboard layout is US English.
 
@@ -118,9 +132,9 @@ Press **Super+P**, type a program name, and press **Enter**. **Super** is the Wi
 | Super+Shift+1 through Super+Shift+4 | Move the active window to a workspace. |
 | Super+Shift+Q | Log out and return to the sign-in screen. |
 
-OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/openbsd-8.0-cwm-46047375931-1)
+OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. OpenBSD sees a **48 GiB** disk. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-cwm-48839986151-1)
 
-![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/openbsd-8.0-cwm-46047375931-1/desktop.png)
+![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/desktop.png)
 
 ## Shut down your virtual machine
 
@@ -170,6 +184,8 @@ When GNOME draws the desktop normally but some applications display a black rect
 Alfredo Llaquet-Alsina is a BSD enthusiast and a writer. His literary work is freely available at [www.TheCrumbs.org](https://www.thecrumbs.org/).
 
 ## Nerd Section
+
+The [independent verification record](docs/verification.md) identifies the original disks and records the graphical setup walkthrough and separate download checks.
 
 ### How the image is prepared and verified
 

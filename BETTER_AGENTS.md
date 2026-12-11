@@ -4,6 +4,11 @@ In this file, the agents must maintain the change history, record the decisions 
 
 This repository builds four OpenBSD 8.0/amd64 virtual hard disks. Each starts at a graphical login with one desktop installed. The [README](README.md) is the public setup guide and download index.
 
+
+## Before launching GitHub Actions
+
+The coordinator must first collect every participant’s current changes, commit and push them to GitHub, and confirm the remote branch contains them. Keep one current recovery section in this file. Before launch, record what is complete, what remains, any unresolved problem, the tests to run and the next step. Add the run number as soon as GitHub assigns it. A successor must be able to resume from the repository. Use documentation-only commits for status updates and rerun only the affected jobs.
+
 ## Maintaining the repository instructions
 
 - For every repository change, update this file in the same change. Record the date, the decision, its reason when known, and the affected files in the change history. If the decision changes how future work should be done, revise the corresponding directive here.
@@ -76,6 +81,9 @@ Each link names one tracked file relative to the repository root.
 | [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) | Explains the separate licenses of the software in the disk and identifies the project as independent. |
 | [`.gitignore`](.gitignore) | Excludes Python bytecode, the build directory, QCOW2 and VDI images, and compressed archives from ordinary Git adds. |
 | [`images/xfce.png`](images/xfce.png) | Historical screenshot of Xfce in VirtualBox 7.2.22. The README uses the screenshot published with each edition. |
+| [`docs/virtualbox/disk-on-sata-port-0.png`](docs/virtualbox/disk-on-sata-port-0.png) | Shows the installed disk attached to SATA port 0 in the VirtualBox 7.2.22 settings window. |
+| [`docs/virtualbox/choose-existing-disk.png`](docs/virtualbox/choose-existing-disk.png) | Shows the existing-disk controls and Finish button in the VirtualBox 7.2.22 creation window. |
+| [`docs/verification.md`](docs/verification.md) | Records the independent VirtualBox Manager walkthrough and the SHA-256 comparison of downloaded ZIPs. |
 
 ### GitHub Actions workflows
 
@@ -94,6 +102,8 @@ Each link names one tracked file relative to the repository root.
 | File | Purpose |
 | --- | --- |
 | [`collection/editions.json`](collection/editions.json) | Lists the original release, download hashes and VirtualBox settings for each desktop. |
+| [`collection/original-disks.json`](collection/original-disks.json) | Records the original VDI’s filename and SHA-256 for each edition so another maintainer can confirm the disk’s identity. |
+| [`collection/update_readme.py`](collection/update_readme.py) | Checks a release’s successful public download audit and original disk hash, then fills in the README links and download sizes for that edition. |
 | [`collection/refresh.py`](collection/refresh.py) | Retrieves and checks a source archive, then coordinates testing and repackaging of the existing disk. |
 | [`collection/verify.sh`](collection/verify.sh) | Installs the verification tools, runs the edition’s VirtualBox checks and confirms the inventory, report and screenshots are present. |
 | [`collection/guide.py`](collection/guide.py) | Writes the self-contained instructions for the chosen edition and names the exact disk to attach. |
@@ -160,21 +170,21 @@ Each link names one tracked file relative to the repository root.
 
 The `collection/audit.py` script downloads every published ZIP part without signing in. It checks all six filenames, the download checksums, both copies of the guide and image information, and the extracted disk against its recorded SHA-256. The ZIP release workflow must pass this public download check.
 
-The ZIP release for xfce uses the repeated VirtualBox check from [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328). Wait for a successful shutdown result before packaging the original disk.
+The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328), which passed after the shutdown check learned to wait for VirtualBox to release its console. For GNOME, Plasma and cwm, [run 48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) verified guest shutdown as well as both boots. These tests used copies of the original disks.
 
 
 ## December 11, 2026 — Recovery checkpoint for the desktop collection
 
-Alfredo authorized work on the development branches of FreeBSD15-VM-for-VirtualBox, OtherBSD-VM-for-VirtualBox and OpenBSD8-VM-for-VirtualBox. Keep main and its existing releases unchanged. He wants ZIP files, with the original VDI and five accompanying files in each archive. The three READMEs use the same structure. A row marked “ZIP in preparation” must not offer a download until its test and public download audit have both passed.
+Keep work and releases on `development`. Never alter `main` or its downloads until Alfredo authorizes promotion. All four OpenBSD editions passed the two-boot desktop and shutdown tests. The Xfce repeat verified clean power-off after VirtualBox closed its console.
 
-The README, packaging code and VirtualBox tests are committed here. The exact original VDI filenames and SHA-256 values are in `collection/original-disks.json` (the `name` field excludes the .vdi suffix). These identities were recovered from the original public releases. The source archive URLs and SHA-256 values are in `collection/editions.json`. Every test and archive can be recovered from those sources without reinstalling a guest. GitHub retains the successful test artifacts for 30 days. The source downloads and released ZIPs remain available after those artifacts expire.
-
-| Work | GitHub Actions run |
+| Task | Run |
 | --- | --- |
-| Original two-boot checks (all editions passed) | [48837030144](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48837030144) |
-| Desktop and guest shutdown tests | [48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) |
-| Repeated tests after a verification fix | [48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328) |
-| First ZIP publication and public download audit | [48839986151](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839986151) |
-| ZIP publication from the repeated tests | [48840507647](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48840507647) |
+| Original two-boot checks (all passed) | [48837030144](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48837030144) |
+| Guest shutdown tests | [48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) |
+| Targeted shutdown retry | [48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328) |
+| ZIP creation and anonymous download audit | [48839986151](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839986151) |
+| ZIP audit for the targeted retry | [48840507647](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48840507647) |
 
-**How to resume.** Open the run for each edition and read the named job. A failed sibling does not invalidate a successful job. The ZIP job must pass the final step that anonymously downloads the new ZIP, extracts the VDI and matches the original hash. Check that the release is a prerelease, has no standalone VDI and contains all advertised ZIP parts. Update the download row using their actual sizes and download URLs, and point the screenshot and report to the same release. The other sections of the README are already in place. If one test failed, use the job log and diagnostics to fix that test. Repeat only the affected editions. Use `[check disks EDITION]` in a development commit that changes a verifier or `collection/` and `[package ZIP EDITION RUN_NUMBER]` in a later development commit to use that successful test. Neither operation installs an operating system. Do not fast-forward main.
+**How to resume.** Check the individual edition jobs in the table. Preserve successful results. For an unfinished edition, use the job log and diagnostics before repeating a test. Test copies only. Never rebuild a guest to change packaging. An edition is ready when the release job downloads its public ZIP and matches the original disk checksum. Run `python3 collection/update_readme.py AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox` to fill verified links and sizes in the README. Review the diff on development. The working checklist is the download table and [independent verification record](docs/verification.md).
+
+Original download checksums and hardware settings are in `collection/editions.json`. The enduring VDI identities are in `collection/original-disks.json`. Successful proof artifacts live on GitHub Actions for 30 days. After that, the same source disks can be retested without reinstalling.
