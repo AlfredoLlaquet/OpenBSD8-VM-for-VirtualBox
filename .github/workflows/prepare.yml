@@ -1,8 +1,5 @@
 name: Prepare desktop packages
 on:
-  push:
-    paths:
-      - .github/workflows/prepare.yml
   workflow_dispatch:
     inputs:
       edition:

@@ -11,11 +11,6 @@ on:
         description: Preparation run ID (defaults to the newest matching checkpoint on main)
         type: string
         required: false
-      backend:
-        description: Hypervisor used for the published verification report
-        type: choice
-        options: [virtualbox, qemu]
-        default: virtualbox
 permissions:
   actions: read
   contents: write
@@ -33,7 +28,7 @@ jobs:
       VERSION: '8.0'
       EDITION: ${{ matrix.edition }}
       SOURCE_RUN: ${{ inputs.source_run }}
-      BACKEND: ${{ inputs.backend || 'virtualbox' }}
+      COLLECTION_HOST_READY: '1'
       DESKTOP_PASSWORD: OpenSesame
       ROOT_PASSWORD: CheckOut_TheCrumbs.org
     steps:
@@ -48,41 +43,42 @@ jobs:
       - name: Configure the guest and compare the exported VDI sector for sector
         run: |
           case "$EDITION" in
-            xfce) label=Xfce; memory=3072 ;;
-            cwm) label=cwm; memory=3072 ;;
-            gnome) label=GNOME; memory=6144 ;;
-            plasma) label=Plasma; memory=6144 ;;
+            cwm) label=cwm ;;
+            gnome) label=GNOME ;;
+            plasma) label=Plasma ;;
           esac
           mkdir -p "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/evidence"
           disk="$RUNNER_TEMP/bundle/$SYSTEM-$VERSION-$label-amd64.vdi"
-          echo "LABEL=$label" >> "$GITHUB_ENV"
-          echo "MEMORY=$memory" >> "$GITHUB_ENV"
-          echo "DISK=$disk" >> "$GITHUB_ENV"
+          printf 'DISK=%s\n' "$disk" >> "$GITHUB_ENV"
           /usr/bin/python3 -u build_guest.py --edition "$EDITION" --output-format vdi --output "$disk" --checkpoint "$RUNNER_TEMP/checkpoint/packages.qcow2" --work-dir "$RUNNER_TEMP/provision-log" --disk-size 48G --memory 6144
           cd "$RUNNER_TEMP/bundle"
           sha256sum "$(basename "$disk")" > SHA256SUMS
-      - name: Install Oracle VirtualBox 7.2.22
-        if: env.BACKEND == 'virtualbox'
-        run: bash editions/vbox-host.sh
-      - name: Check graphical login, applications, networking, and a second boot
-        run: /usr/bin/python3 -u editions/check.py --system "$SYSTEM" --edition "$EDITION" --memory "$MEMORY" --disk "$DISK" --backend "$BACKEND" --evidence "$RUNNER_TEMP/evidence"
-      - name: Boot a fresh copy of the larger desktops at 4 GiB
+      - name: Check graphical login, applications, networking and a second boot in VirtualBox
+        run: bash collection/verify.sh "$EDITION" "$DISK" "$RUNNER_TEMP/evidence"
+      - name: Boot a fresh copy of the larger desktops at 4096 MB
         id: lower_ram
         continue-on-error: true
         if: matrix.edition == 'gnome' || matrix.edition == 'plasma'
-        run: /usr/bin/python3 -u editions/check.py --system "$SYSTEM" --edition "$EDITION" --memory 4096 --disk "$DISK" --backend "$BACKEND" --evidence "$RUNNER_TEMP/lower-memory" --smoke
-      - name: Record the result when 4 GiB is insufficient
+        run: /usr/bin/python3 -u editions/check.py --system "$SYSTEM" --edition "$EDITION" --memory 4096 --disk "$DISK" --backend virtualbox --evidence "$RUNNER_TEMP/lower-memory" --smoke
+      - name: Record the result when 4096 MB is insufficient
         if: steps.lower_ram.outcome == 'failure'
         run: |
           mkdir -p "$RUNNER_TEMP/lower-memory"
-          echo "The optional 4096 MiB test did not pass on this run. Use the verified 6144 MiB configuration for this desktop." >> "$RUNNER_TEMP/lower-memory/verification.txt"
+          echo "The optional 4096 MB test did not pass on this run. Use the verified 6144 MB configuration for this desktop." >> "$RUNNER_TEMP/lower-memory/verification.txt"
           cat "$RUNNER_TEMP/lower-memory/verification.txt" >> "$GITHUB_STEP_SUMMARY"
-      - name: Verify the archive and its exact extracted VDI
-        run: bash editions/package.sh
+      - name: Verify the disk and the ZIP archive
+        run: |
+          (cd "$RUNNER_TEMP/bundle" && sha256sum --check SHA256SUMS)
+          if [[ -s "$RUNNER_TEMP/lower-memory/verification.txt" ]]; then
+            cp "$RUNNER_TEMP/lower-memory/verification.txt" "$RUNNER_TEMP/evidence/4096-MB.txt"
+          fi
+          bash collection/package.sh "$EDITION" "$DISK" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/release"
       - name: Publish after matching every uploaded asset digest
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash editions/publish.sh
+        run: |
+          tag="openbsd-$VERSION-$EDITION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          bash collection/publish.sh "$EDITION" "$RUNNER_TEMP/release" "$tag"
       - name: Keep diagnostics
         if: always()
         uses: actions/upload-artifact@v7

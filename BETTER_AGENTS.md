@@ -10,35 +10,39 @@ This repository builds four OpenBSD 8.0/amd64 virtual hard disks. Each starts at
 - When a file is added, renamed, repurposed, or removed, update its entry in the file map below. Compare the map with `git ls-files`, including dotfiles and workflow files. Release downloads and temporary build products live outside that map.
 - Keep the opening paragraph of this file verbatim. Keep the entire contents of `AGENTS.md` as the single sentence “Read, follow, and update BETTER_AGENTS.md. This applies to any modification to the repository.”
 
+- Work on `development`. Keep upstream projects read-only. When Alfredo requests promotion, check the releases from `development`, update the download links there and then fast-forward `main`. Keep every download used by `main` available throughout review.
+- Use plain American English in every guide and script. Keep the same headings, download table, screen-by-screen instructions, attribution, author paragraph and final Nerd Section across the three BSD desktop repositories. Report the exact memory values VirtualBox requests in MB and put the processor count next to each one. Explain every genuine difference between editions.
+- Ordinary documentation changes must not install a system, build a disk, or publish a download. Use the manual build or password reset workflows only when an actual change to a guest is requested.
+
 ## Project decisions and the files they govern
 
 | When changing… | Decision to preserve and where it applies |
 | --- | --- |
 | The installer or package selection | Authenticate `install80.iso` against the signed manifest with the pinned OpenBSD 8.0 base key before booting it. Install the distribution sets from that ISO. Keep each edition’s package selection in `guest/packages.sh`. Its patch step waits for the first kernel relink before running `syspatch`. See `build_guest.py` and `editions/checkpoint.py`. |
 | Guest provisioning | Keep everyday graphical login under `desktop` and local administration via `su`. The initial passwords are public and the guides explain how to change both. Configure `em0` for DHCP, disable direct root SSH login, remove saved leases and SSH host keys, and return the console to `pc0`. Before powering off, check the relinker’s completion message and verify `/bsd` against `/var/db/kernel.SHA256`. See `guest/provision.sh` and the Xfce refresh path in `update_existing_disk.py`. |
-| The original Xfce disk | The public Xfce ZIP came from refreshing an existing installation. Use `build.yml` and `make_disk.sh` for a fresh build, `refresh.yml` to update a released disk, and `legacy-proof.yml` to check the published download in VirtualBox. The Xfce offline guide and release notes belong to this ZIP. |
+| The original Xfce disk | The original public ZIP supplied the installed disk for the first Xfce archive with the common guide. Keep the disk unchanged when editing the guide. Only `build.yml` and `make_disk.sh` install Xfce from scratch. Use `refresh.yml` to reset passwords on a separate disk and `legacy-proof.yml` to test an existing ZIP release in VirtualBox. Both take a release tag and call `editions/get-xfce.sh`. |
 | GNOME, Plasma, or cwm images | Prepare a separate powered-off package checkpoint per edition. `editions/get-checkpoint.sh` accepts a preparation run ID or looks for the newest available matching checkpoint on `main`. Verify its checksum and QCOW2 structure, provision an overlay, and compare the exported standalone VDI sector for sector with its source. See `prepare.yml`, `release.yml`, and `build_guest.py`. |
 | Desktop sessions | Xfce uses xenodm. GNOME uses GDM with a username prompt and opens the installed workspace with Tour available on demand. Plasma uses xenodm and an X11 session. cwm uses xenodm and the shortcut-driven session in `guest/cwm/`. Change the session setup, affected shortcut guides, and corresponding checks together. |
-| Claims about testing | Match each claim to its edition, hypervisor, memory, and recorded result. The full check covers graphical login, a working xterm, address and route, outbound HTTPS, and a second boot back to the greeter. For Plasma, wait for its panel. For cwm, exercise the file manager and lock/unlock shortcuts. Run VirtualBox checks on a disposable VDI copy and QEMU checks on an overlay so the release VDI retains its digest. See `editions/check.py`, `editions/vbox.py`, `editions/emulator.py`, and `verify_desktop.py`. |
-| A download or its documentation | Xfce ships as a ZIP with its own checksum and an internal VDI checksum. For GNOME, Plasma, and cwm, test the numbered 7-Zip archive, compare the extracted VDI hash with the original, and check every uploaded asset’s size and SHA-256 before taking the release out of draft. Use the edition’s inventory, report, screenshots, and actual archive parts when updating its README entry. See `editions/package.sh` and `editions/publish.sh`. |
-| Attribution and licensing | Preserve “Created and directed by Alfredo Llaquet-Alsina. Implemented by ChatGPT.” The project applies the Unlicense to its original work. Both packaging paths include `LICENSE` and `THIRD-PARTY-NOTICES.txt` to identify the scope and preserve the notices for bundled software. |
+| Claims about testing | Match each claim to its edition, hypervisor, memory, and recorded result. The full check covers graphical login, a working xterm, address and route, outbound HTTPS, a second boot back to the login screen, and a guest-requested shutdown confirmed by VirtualBox. For Plasma, wait for its panel. For cwm, exercise the file manager and lock/unlock shortcuts. Run VirtualBox checks on a disposable VDI copy and QEMU checks on an overlay so the release VDI retains its digest. See `editions/check.py`, `editions/vbox.py`, `editions/emulator.py`, and `verify_desktop.py`. |
+| A download or its documentation | All four releases use ZIP archives, with numbered parts only when needed. Include exactly the VDI, `START-HERE.txt`, `SHA256SUMS`, `IMAGE-INFO.txt`, `LICENSE` and `THIRD-PARTY-NOTICES.txt`. Publish the compressed parts, download checksums, guides, inventory, test report and screenshots. Never offer the VDI separately. When changing documentation, use `collection/refresh.py` to preserve the installed disk. Verify the SHA-256 of each original, test only a copy, compare the disk streamed out of the archive and check every upload before publication. Download the public files again and verify the delivered disk with `collection/audit.py` before updating README links and sizes. |
+| Attribution and licensing | Preserve “Created and directed by Alfredo Llaquet-Alsina. Implemented by ChatGPT.” The project applies the Unlicense to its original work. All editions include `LICENSE` and `THIRD-PARTY-NOTICES.txt` to identify the scope and preserve the notices for bundled software. |
 
 ### VirtualBox settings and recorded results
 
-The README recommends two virtual CPUs, legacy BIOS, I/O APIC, SATA/AHCI port 0, USB Tablet, NAT with the 82540EM adapter, and disabled 3D acceleration. It recommends **VMSVGA** and suggests trying **VBoxVGA** if the display stays black or the desktop fails to appear after login. The VirtualBox verifier currently selects **VBoxVGA** with 128 MB of video memory. The offline Xfce guide and the generated edition guides also specify VBoxVGA. Report the controller used by the test when citing a result.
+Use two processors, legacy BIOS, I/O APIC, SATA port 0 on an AHCI controller, USB Tablet, NAT with the Intel 82540EM adapter, VMSVGA and disabled 3D acceleration. Earlier automated tests used VBoxVGA and 128 MB of video memory for all four editions. The current VirtualBox tests match the settings in the README and the offline guides. Check `collection/editions.json`, `collection/verify.sh`, `editions/vbox.py` and `editions/legacy-proof.py` together whenever hardware settings change.
 
-| Edition | README RAM | README video memory | Virtual disk capacity | Recorded result relevant to setup |
+| Edition | RAM (MB) | Video memory (MB) | Virtual disk capacity | Previous observations |
 | --- | ---: | ---: | ---: | --- |
-| Xfce | 3 GiB | 64 MB | 16 GiB | The README records VirtualBox 7.2.22 checks on FreeBSD 15 and Ubuntu 24.04 hosts. |
-| GNOME | 6 GiB | 128 MB | 48 GiB | The full check passed at 6 GiB. At 4 GiB the greeter appeared, but the desktop account’s GNOME Shell missed the five-minute deadline. |
-| KDE Plasma | 6 GiB | 128 MB | 48 GiB | The full check passed at 6 GiB. One 4 GiB trial reached the desktop. Another showed wallpaper without its panel. |
-| cwm | 3 GiB | 128 MB | 48 GiB | The full check exercised graphical login, the file manager, xterm input, locking and unlocking, networking, and reboot. |
+| Xfce | 3072 | 64 | 16 GiB | The original installation ran on FreeBSD 15 and Ubuntu 24.04 hosts with VirtualBox 7.2.22. |
+| GNOME | 6144 | 128 | 48 GiB | At 4096 MB the login window appeared, but GNOME Shell missed the five-minute deadline after login. |
+| KDE Plasma | 6144 | 128 | 48 GiB | At 4096 MB one trial reached the desktop. Another showed wallpaper without the panel. |
+| cwm | 3072 | 128 | 48 GiB | Checks include opening and closing the file manager and locking and unlocking the screen. |
 
-In `.github/workflows/release.yml`, the 6 GiB full check is required for GNOME and Plasma. The 4 GiB trial has a separate report and can fail without blocking publication. The workflow defaults to VirtualBox 7.2.22 and can also run under QEMU. The verification report names the backend used.
+For a new GNOME or Plasma build, `.github/workflows/release.yml` requires the full test at 6144 MB. A separate 4096 MB trial can fail without blocking publication. Keep the result with its original test conditions.
 
 ## Change history
 
-Earlier entries cite commits on `main`. The file map describes the tree after the November 30 documentation change.
+The early entries cite commits on `main`. The file map describes the current branch.
 
 | Date | Change and resulting maintenance decision |
 | --- | --- |
@@ -46,7 +50,7 @@ Earlier entries cite commits on `main`. The file map describes the tree after th
 | 2026-11-27 | The public Xfce refresh gained an offline guide, public first-login credentials, and an installed-image inventory. The project adopted the Unlicense and added third-party notices. The README clarified RAM, disk capacity, AHCI attachment, and the empty IDE optical drive. See `80497be`, `cc4b78b`, `eff977c`, and `b55420f`. |
 | 2026-11-27 | GNOME, Plasma, and cwm gained separate checkpoints, session setup, graphical checks, and release packaging. The original Xfce ZIP gained its own VirtualBox verification path and screenshot. See `b5097d3`, `6756d2e`, `872aa8f`, `f20dd4f`, and `79fed51`. |
 | 2026-11-27 | Verification moved to independent VirtualBox disk copies to preserve the release checksum. GNOME checks learned to wait for GDM to paint its password prompt, then verify terminal input outside Activities. The GNOME setup records the Tour default before first login. cwm setup and tests accounted for the unlock wake key and exercised the file-manager window. See `dc39903`, `022cd15`, `29dcfb9`, `6a19c71`, `040e341`, `80176ec`, `8690e7c`, `98b4f86`, and `26c9b90`. |
-| 2026-11-27 | Checkpoint selection became edition-specific when looking up the newest preparation. GNOME and Plasma kept the required 6 GiB test and gained a separately reported 4 GiB outcome. The README linked the verified downloads and explained their preparation, sizes, and test evidence. See `19fdb03`, `1274242`, `edf318a`, `77b8eaf`, and `b6d80fc`. |
+| 2026-11-27 | Checkpoint selection became edition-specific when looking up the newest preparation. GNOME and Plasma kept the required 6144 MB test and gained a separately reported 4096 MB outcome. The README linked the verified downloads and explained their preparation, sizes, and test evidence. See `19fdb03`, `1274242`, `edf318a`, `77b8eaf`, and `b6d80fc`. |
 | 2026-11-28 | The README clarified the VirtualBox wizard, showed the desktop screenshots, and added a GNOME screen-blanking note. See `cc27a52`. |
 | 2026-11-29 | The README changed its graphics recommendation to VMSVGA, retained VBoxVGA in display troubleshooting, and explained how to resume a boot paused by VirtualBox. The change affected the README alone. See `fc75701`. |
 | 2026-11-30 | Created `development` at `main` commit `fc75701`. That tree contained neither repository instruction file. Added the one-sentence `AGENTS.md` and established `BETTER_AGENTS.md` as the place to maintain directives, decisions, change history, and the file map. |
@@ -54,6 +58,8 @@ Earlier entries cite commits on `main`. The file map describes the tree after th
 | 2026-12-04 | Corrected the guest name from FreeBSD to OpenBSD in the GNOME screen-blanking instructions in `README.md`. |
 | 2026-12-05 | Added a workaround to `README.md` for GNOME users whose GTK apps show black windows. The troubleshooting table explains how to open xterm and set the Cairo renderer through a per-user autostart entry. |
 | 2026-12-05 | Introduced the GNOME instructions in the “What to check” column of `README.md` with “Try the following workaround.” |
+| 2026-12-11 | Adopted the same download table, VirtualBox instructions, first-login guidance and packaging as the FreeBSD and Other BSD collections. `README.md` and the guides generated by `collection/guide.py` show memory in MB beside the number of processors. Separate steps show how to finish creating, configure and start the machine. The new guide and release scripts replace `OpenBSD8-VM-for-VirtualBox-INSTRUCTIONS.txt`, `RELEASE-NOTES.md`, `editions/instructions.py`, `editions/package.sh` and `editions/publish.sh`. |
+| 2026-12-11 | Kept the original disks as the source for new ZIP archives. Alfredo chose ZIP for all editions. Download every part when the file is split and start extraction from the file ending in `.zip`. `collection/`, `repackage.yml` and `release-zips.yml` separate changes to packaging from fresh installations and password resets. Updated the manual workflows to use the common format, removed the automatic build on edits to `prepare.yml`, and taught `editions/get-xfce.sh` to check both single and split Xfce ZIP downloads. Every publication workflow now requires the VirtualBox desktop test. QEMU remains available for separate local checks. After the second boot, the project’s VirtualBox checks now require OpenBSD to shut itself down before the test harness can force a power-off. When VirtualBox briefly refuses a status request as the guest releases its console, the check retries that request and still requires the Powered Off state. The VirtualBox tests use the documented controller and memory, and the Xfce check records installed packages and distinct desktop and terminal screenshots. |
 
 ## File map
 
@@ -66,29 +72,41 @@ Each link names one tracked file relative to the repository root.
 | [`AGENTS.md`](AGENTS.md) | Directs every repository change to this maintenance guide. |
 | [`BETTER_AGENTS.md`](BETTER_AGENTS.md) | Records the repository directives, their history and rationale, and the purpose of each tracked file. |
 | [`README.md`](README.md) | Public download index for all four editions, with VirtualBox settings, screenshots, troubleshooting, and explanations of the build and its verification. |
-| [`OpenBSD8-VM-for-VirtualBox-INSTRUCTIONS.txt`](OpenBSD8-VM-for-VirtualBox-INSTRUCTIONS.txt) | Standalone Xfce guide shipped in the ZIP. Covers setup, first login, shutdown, troubleshooting, and the installed system. |
-| [`RELEASE-NOTES.md`](RELEASE-NOTES.md) | Text used for the fresh and refreshed Xfce GitHub releases, including initial login, download verification, and compatibility information. |
 | [`LICENSE`](LICENSE) | Unlicense text for the project’s original work. |
 | [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) | Explains the separate licenses of the software in the disk and identifies the project as independent. |
-| [`.gitignore`](.gitignore) | Excludes Python bytecode, the build directory, QCOW2 and VDI images, and ZIP archives from ordinary Git adds. |
-| [`images/xfce.png`](images/xfce.png) | README screenshot of the published Xfce desktop running in VirtualBox 7.2.22. |
+| [`.gitignore`](.gitignore) | Excludes Python bytecode, the build directory, QCOW2 and VDI images, and compressed archives from ordinary Git adds. |
+| [`images/xfce.png`](images/xfce.png) | Historical screenshot of Xfce in VirtualBox 7.2.22. The README uses the screenshot published with each edition. |
 
 ### GitHub Actions workflows
 
 | File | Purpose |
 | --- | --- |
-| [`.github/workflows/build.yml`](.github/workflows/build.yml) | Manually builds and tests a fresh Xfce disk, optionally restores a checkpoint, and publishes the ZIP or retains it as an artifact if publication fails. |
-| [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) | Manually refreshes a released Xfce VDI, verifies the source and updated disk, and publishes a ZIP with the inventory and instructions. |
-| [`.github/workflows/legacy-proof.yml`](.github/workflows/legacy-proof.yml) | Checks the published Xfce ZIP and VDI hashes and verifies graphical use in VirtualBox. Runs on manual dispatch or a push that changes this workflow file. |
-| [`.github/workflows/prepare.yml`](.github/workflows/prepare.yml) | Installs GNOME, Plasma, and cwm packages in separate jobs and retains verified checkpoints for two days. Runs on manual dispatch or a push that changes this workflow file. |
-| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Manually verifies and publishes one or all of GNOME, Plasma, and cwm from their checkpoints. Controls backend selection, the required full check, and the 4 GiB trials. |
+| [`.github/workflows/build.yml`](.github/workflows/build.yml) | Manually builds Xfce, optionally restores a checkpoint, tests the exported VDI in QEMU and VirtualBox, and publishes ZIP archives. Keeps only the compressed release files if publication fails. |
+| [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) | Resets both passwords on a new Xfce disk derived from a verified ZIP release. Tests it in QEMU and VirtualBox before publication. |
+| [`.github/workflows/legacy-proof.yml`](.github/workflows/legacy-proof.yml) | Checks a selected Xfce archive and the extracted VDI, then tests a separate copy in VirtualBox without publishing any files. |
+| [`.github/workflows/prepare.yml`](.github/workflows/prepare.yml) | Installs GNOME, Plasma, and cwm packages in separate jobs and retains verified checkpoints for two days. Runs only on request. |
+| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Manually verifies and publishes one or all of GNOME, Plasma, and cwm from their checkpoints. Requires the full VirtualBox test before publication and runs optional 4096 MB trials. |
+| [`.github/workflows/repackage.yml`](.github/workflows/repackage.yml) | Retrieves and checks the source archive, tests a private copy of the installed disk in VirtualBox, and saves the results and original disk hash. |
+| [`.github/workflows/release-zips.yml`](.github/workflows/release-zips.yml) | Matches a named edition to its successful VirtualBox run, retrieves the same original VDI, and publishes a verified ZIP prerelease from development. |
+
+### Packaging all four desktops
+
+| File | Purpose |
+| --- | --- |
+| [`collection/editions.json`](collection/editions.json) | Lists the original release, download hashes and VirtualBox settings for each desktop. |
+| [`collection/refresh.py`](collection/refresh.py) | Retrieves and checks a source archive, then coordinates testing and repackaging of the existing disk. |
+| [`collection/verify.sh`](collection/verify.sh) | Installs the verification tools, runs the edition’s VirtualBox checks and confirms the inventory, report and screenshots are present. |
+| [`collection/guide.py`](collection/guide.py) | Writes the self-contained instructions for the chosen edition and names the exact disk to attach. |
+| [`collection/package.sh`](collection/package.sh) | Creates and tests the ZIP archive, checks the extracted VDI and prepares accompanying download files. |
+| [`collection/publish.sh`](collection/publish.sh) | Prepares the GitHub release notes, uploads the files and verifies the uploaded assets before publication. |
+| [`collection/audit.py`](collection/audit.py) | Downloads the public release parts, checks their hashes and accompanying files, and compares the extracted disk with the tested original. |
 
 ### Image construction and original Xfce verification
 
 | File | Purpose |
 | --- | --- |
 | [`build_guest.py`](build_guest.py) | Authenticates the installer ISO, serves installer answers and guest scripts, drives QEMU, and exports a standalone disk after comparing guest-visible sectors when converting. |
-| [`make_disk.sh`](make_disk.sh) | Orchestrates the fresh Xfce build, validates checkpoint credentials, verifies the exported VDI, and assembles and checks the ZIP. |
+| [`make_disk.sh`](make_disk.sh) | Orchestrates the fresh Xfce build, validates checkpoint credentials, verifies the exported VDI, and sends the verified disk to the common packaging script. |
 | [`update_existing_disk.py`](update_existing_disk.py) | Boots an overlay on an existing Xfce VDI, changes and verifies both account passwords, collects the system inventory, cleans guest identity, and exports a separate VDI. |
 | [`verify_desktop.py`](verify_desktop.py) | Checks both Xfce accounts, xenodm, the desktop and interactive terminal, networking, and a distinct second boot. Its command-line entry point uses a disposable QEMU overlay. |
 
@@ -105,10 +123,8 @@ Each link names one tracked file relative to the repository root.
 | [`editions/remote.py`](editions/remote.py) | Supplies guest SSH and su access, QEMU monitor input and screenshots, bounded waits, and diagnostic redaction for image checks. |
 | [`editions/check.py`](editions/check.py) | Exercises the selected desktop, records the package inventory, screenshots and verification report, and supports the shorter low-memory trial. |
 | [`editions/focus.c`](editions/focus.c) | X11 helper compiled in the disposable guest when the GNOME or Plasma test needs to give keyboard focus back to its xterm. |
-| [`editions/legacy-proof.py`](editions/legacy-proof.py) | Runs the original Xfce verification routine against a disposable copy of the released VDI under VirtualBox at 3072 MiB. |
-| [`editions/instructions.py`](editions/instructions.py) | Generates the printable START-HERE.txt for a numbered archive from the system, edition, RAM setting, and disk name. |
-| [`editions/package.sh`](editions/package.sh) | Collects guides and evidence, creates and tests numbered 7-Zip volumes, verifies the VDI streamed from the archive, and writes download checksums. |
-| [`editions/publish.sh`](editions/publish.sh) | Creates the edition’s draft release, compares uploaded asset sizes and SHA-256 digests with local files, then publishes the draft. |
+| [`editions/legacy-proof.py`](editions/legacy-proof.py) | Runs the original Xfce verification routine against a disposable copy of the released VDI under VirtualBox at 3072 MB of RAM and 64 MB of video memory. |
+| [`editions/get-xfce.sh`](editions/get-xfce.sh) | Downloads an Xfce ZIP, checks the parts and disk, and recovers the initial credentials if an early release included them. |
 
 ### OpenBSD guest provisioning
 
@@ -142,17 +158,4 @@ Each link names one tracked file relative to the repository root.
 | [`guest/cwm/home/.config/tint2/tint2rc`](guest/cwm/home/.config/tint2/tint2rc) | Defines the bottom panel, task buttons, system tray, and clock. |
 | [`guest/cwm/home/.config/zathura/zathurarc`](guest/cwm/home/.config/zathura/zathurarc) | Sets the document viewer’s general, status bar, and input bar colors and its font. |
 
-## December 11, 2026 — Test the existing disks before packaging them
-
-Use the original release files and verify their SHA-256 checksums. Test only a disposable copy with the settings readers will enter in VirtualBox. Keep the results and the unchanged disk's SHA-256 checksum together so a different disk cannot inherit the report.
-
-- `.github/workflows/repackage.yml` runs the requested checks on development.
-- `collection/editions.json` lists the original download, checksums and hardware settings for each desktop.
-- `collection/refresh.py` authenticates the download and compares the disk before and after the test.
-- `collection/verify.sh` selects the appropriate VirtualBox checks, runs them and checks the results.
-
-After proving a second boot, require OpenBSD to shut itself down. The test in `editions/vbox.py` waits for VirtualBox to report Powered Off before cleanup. The edition checks in `editions/check.py` and `editions/legacy-proof.py` use the guest administrator account to request shutdown.
-
-OpenBSD shut down its Xfce test copy while VirtualBox still held the console lock. Retry only the temporary invalid-object-state response from VirtualBox until the machine state is readable. Other errors still fail the test.
-
-Added `collection/guide.py` for the offline instructions, `collection/package.sh` for six-file ZIP archives, `collection/publish.sh` to check the uploaded files, and `collection/audit.py` to test the unsigned public download against the original disk. The workflow in `.github/workflows/release-zips.yml` requires a successful VirtualBox test of each edition before publication.
+The `collection/audit.py` script downloads every published ZIP part without signing in. It checks all six filenames, the download checksums, both copies of the guide and image information, and the extracted disk against its recorded SHA-256. The ZIP release workflow must pass this public download check.

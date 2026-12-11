@@ -19,12 +19,19 @@ class Keyboard:
         # The guest must turn off the machine before the host cleans up.
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
+            # showvminfo also queries USB and the live console. Let the guest
+            # release those devices before asking VirtualBox for its final state.
+            active = vbox("list", "runningvms").stdout.splitlines()
+            if any(line.startswith(f'"{self.name}" ') for line in active):
+                time.sleep(2)
+                continue
             try:
                 settings = vbox("showvminfo", self.name, "--machinereadable").stdout.splitlines()
             except subprocess.CalledProcessError as error:
-                # The guest can release its console while VirtualBox is reading
-                # its state. Retry only that brief transition.
-                if "VBOX_E_INVALID_OBJECT_STATE" not in (error.stderr or ""):
+                message = error.stderr or ""
+                releasing_console = ("VBOX_E_INVALID_OBJECT_STATE" in message or
+                                     ("ConsoleWrap" in message and "The object is not ready" in message))
+                if not releasing_console:
                     raise
                 time.sleep(2)
                 continue

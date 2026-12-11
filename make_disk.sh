@@ -15,7 +15,6 @@ checkpoint_dir=$(cd "$checkpoint_dir" && pwd)
 checkpoint_disk="$checkpoint_dir/packages.qcow2"
 
 disk_name=OpenBSD-8.0-Xfce-amd64
-instructions_name=OpenBSD8-VM-for-VirtualBox-INSTRUCTIONS.txt
 bundle_dir="$work_dir/bundle"
 mkdir -p "$bundle_dir" "$output_dir/evidence"
 # These are intentional public first-login credentials, documented in the README.
@@ -39,10 +38,6 @@ else
   printf '%s\n' "$desktop_password" > "$checkpoint_dir/desktop-password"
   printf '%s\n' "$root_password" > "$checkpoint_dir/root-password"
 fi
-if [[ ! -s "$project_dir/$instructions_name" ]]; then
-  printf 'The public installation instructions are missing: %s\n' "$instructions_name" >&2
-  exit 1
-fi
 export DESKTOP_PASSWORD="$desktop_password" ROOT_PASSWORD="$root_password"
 
 cd "$project_dir"
@@ -50,17 +45,14 @@ cd "$project_dir"
   --work-dir "$work_dir/guest" --checkpoint "$checkpoint_disk" --disk-size 16G --memory 3072
 (cd "$bundle_dir" && sha256sum "$disk_name.vdi" > SHA256SUMS)
 
-/usr/bin/python3 -u verify_desktop.py --disk "$bundle_dir/$disk_name.vdi" --evidence "$output_dir/evidence"
+# QEMU uses an overlay. A release build also tests a separate copy in VirtualBox.
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+  /usr/bin/python3 -u verify_desktop.py --disk "$bundle_dir/$disk_name.vdi" --evidence "$output_dir/evidence/qemu"
+  bash collection/verify.sh xfce "$bundle_dir/$disk_name.vdi" "$output_dir/evidence"
+else
+  /usr/bin/python3 -u verify_desktop.py --disk "$bundle_dir/$disk_name.vdi" --evidence "$output_dir/evidence"
+fi
 (cd "$bundle_dir" && sha256sum --check SHA256SUMS)
-
-cp "$instructions_name" "$bundle_dir/$instructions_name"
-cp LICENSE THIRD-PARTY-NOTICES.txt "$bundle_dir/"
 unset DESKTOP_PASSWORD ROOT_PASSWORD desktop_password root_password
 
-printf '\nPackaging the verified VDI and complete installation instructions.\n'
-(cd "$bundle_dir" && zip -q -6 "$work_dir/$disk_name.zip" "$disk_name.vdi" "$instructions_name" LICENSE THIRD-PARTY-NOTICES.txt SHA256SUMS)
-unzip -tq "$work_dir/$disk_name.zip"
-mv "$work_dir/$disk_name.zip" "$output_dir/$disk_name.zip"
-cp "$bundle_dir/$instructions_name" "$output_dir/$instructions_name"
-(cd "$output_dir" && sha256sum "$disk_name.zip" > "$disk_name.zip.sha256")
-du -h "$output_dir/$disk_name.zip"
+bash collection/package.sh xfce "$bundle_dir/$disk_name.vdi" "$output_dir/evidence" "$output_dir/release"
