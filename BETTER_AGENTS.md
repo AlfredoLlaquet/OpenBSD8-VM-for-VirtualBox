@@ -175,7 +175,7 @@ The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-V
 
 ## December 11, 2026 — Recovery checkpoint for the desktop collection
 
-Keep work and releases on `development`. Never alter `main` or its downloads until Alfredo authorizes promotion. All four desktops passed startup, graphical use, reboot and guest shutdown. All four public ZIP downloads passed the extraction and original-checksum audit. No further build or verification run is needed. Finish recording the independent download checks.
+All changes and new download links are on `development`. All four editions passed startup, graphical use, reboot and shutdown in VirtualBox. Every public ZIP was downloaded and checked independently. The SHA-256 of each VDI matched its original. All four graphical setup walkthroughs passed. There are no pending releases or tests.
 
 | Task | Run |
 | --- | --- |
@@ -185,6 +185,6 @@ Keep work and releases on `development`. Never alter `main` or its downloads unt
 | ZIP creation and anonymous download audit | [48839986151](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839986151) |
 | ZIP audit for the targeted retry | [48840507647](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48840507647) |
 
-**How to resume.** Check the individual edition jobs in the table. Preserve successful results. For an unfinished edition, use the job log and diagnostics before repeating a test. Test copies only. Never rebuild a guest to change packaging. An edition is ready when the release job downloads its public ZIP and matches the original disk checksum. Run `python3 collection/update_readme.py AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox` to fill verified links and sizes in the README. Review the diff on development. The working checklist is the download table and [independent verification record](docs/verification.md).
+**How to resume.** The [README download table](README.md#choose-your-desktop) links to the ZIPs that readers can try. The [independent verification record](docs/verification.md) gives the checksums, walkthrough results and release links. The original filenames, disk checksums, hardware settings and older archive checksums are in `collection/original-disks.json` and `collection/editions.json`. The table above includes earlier failed attempts so future maintainers can trace the fixes without repeating them. No workflow remains to be run for these downloads.
 
-Original download checksums and hardware settings are in `collection/editions.json`. The enduring VDI identities are in `collection/original-disks.json`. Successful proof artifacts live on GitHub Actions for 30 days. After that, the same source disks can be retested without reinstalling.
+Leave `main` and its downloads unchanged during local testing. If Alfredo later requests promotion, verify the release links, keep only the compressed disk downloads, and follow the promotion instructions in this file. Approval of these unchanged disks requires no rebuild.
