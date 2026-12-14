@@ -1,0 +1,197 @@
+{
+  "repository": "AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox",
+  "editions": {
+    "xfce": {
+      "source": "development-zip-xfce-48840507647-1",
+      "id": 478623224,
+      "job": 150179361082,
+      "tag": "virtualbox-2026.12.14-xfce",
+      "assets": {
+        "before-login.png": [
+          50659,
+          "168f9132328d3834cf93a0a4f0ed085531e3aad90a455be549c8b15eb23f22de"
+        ],
+        "desktop.png": [
+          90320,
+          "d3a275947bfcd9903093d2b265d80da0db7a55ab915e253b69864e74a868d143"
+        ],
+        "IMAGE-INFO.txt": [
+          840,
+          "02f6fb5bd5f74d6f24c85a2728c9de2ae054a4ebd33760457ecce5dc31846052"
+        ],
+        "OpenBSD-8.0-Xfce-amd64.zip": [
+          1498192485,
+          "fafab58eb23a4e45bb900c53b290c49b9170c015a509d59a14f91c4668b6b9ec"
+        ],
+        "PACKAGES.txt": [
+          3076,
+          "47e418bfc60afb9763fd6d0285795b97254cf168baf6ce65d23c09053a60d890"
+        ],
+        "SHA256SUMS-downloads.txt": [
+          93,
+          "4c77f13e0da7e8d02de4dd50a208a4349f11f4aa06e3ec6ab823464feb3c578b"
+        ],
+        "START-HERE.txt": [
+          5195,
+          "7cf67bdeb504717d840af70b188553b6da95da24cacd37a5aaf0a4323a3b4c68"
+        ],
+        "terminal.png": [
+          90646,
+          "1fce54bb5edc26627246dd72499b1e59921cd8a4716170cb444c7f9f28b35172"
+        ],
+        "verification.txt": [
+          1384,
+          "2a4c056d42ca008f9cbe73e21174d6f3d9eee67eb8e210237108679eb9b28ab4"
+        ]
+      }
+    },
+    "gnome": {
+      "source": "development-zip-gnome-48839986151-1",
+      "id": 478620328,
+      "job": 150177511397,
+      "tag": "virtualbox-2026.12.14-gnome",
+      "assets": {
+        "4096-MB.txt": [
+          834,
+          "db918d27b63de38c73befd4e4f427ce4e74416b3993ea07c5d980df8db3de70c"
+        ],
+        "before-login.png": [
+          34011,
+          "66e84255d35f45869cc21b0e8b307fe357ebdd285b3f841e29ddb6717b3783f8"
+        ],
+        "desktop.png": [
+          240811,
+          "5fa0343a2e2885e9f2f74b61d86a317b4fb6035689bd8caa6661991f03387b73"
+        ],
+        "IMAGE-INFO.txt": [
+          837,
+          "d3d4e09394afaffaadcc7a1662261a1383c849b8dc36b67d855260fc132e30c3"
+        ],
+        "OpenBSD-8.0-GNOME-amd64.z01": [
+          2146435072,
+          "5a7b576f1eadffe98b42b6733609dae26ec964eb8850c4fe5c05517cbd2fb00c"
+        ],
+        "OpenBSD-8.0-GNOME-amd64.zip": [
+          6714063,
+          "7aaad014df17133cbb2302b0ededb48a6c24d708d2e366a8abd72d096574e3b8"
+        ],
+        "PACKAGES.txt": [
+          6537,
+          "563b72839cd767c8a8a9663829f1e3954e4bea55710ccf7316ef7bf401527326"
+        ],
+        "SHA256SUMS-downloads.txt": [
+          188,
+          "78d91750721ec4ba1cea0b41052d13d60c0f8bfcb610fcabb7b68e59f456efc3"
+        ],
+        "START-HERE.txt": [
+          5381,
+          "9e09ad482cd8b9375fa380ad32729ce32fd6016c3286ac588d74f05d86f3d8b7"
+        ],
+        "terminal.png": [
+          285888,
+          "9e3cd82a4d0b48c9aaf81d997e3b310322228637ce3ff42b44a66b847719e195"
+        ],
+        "verification.txt": [
+          1217,
+          "26f3c22f61367d9702c0199192e535ffbfb8144c7a9b862b5ab225defb8b831e"
+        ]
+      }
+    },
+    "plasma": {
+      "source": "development-zip-plasma-48839986151-1",
+      "id": 478624625,
+      "job": 150177510835,
+      "tag": "virtualbox-2026.12.14-plasma",
+      "assets": {
+        "4096-MB.txt": [
+          835,
+          "29a64fc2a0b028743db4a3ef49abfa156db9ecf06478e8c54841de726332defa"
+        ],
+        "before-login.png": [
+          49093,
+          "272f7061546724a7bee64eb9e6f2223de3c572603a0898aa76390a9cea57ebe0"
+        ],
+        "desktop.png": [
+          264860,
+          "fb83f15648154f2f93533ce961f98c0749c62ada3ebd51fc24548959aceb0e21"
+        ],
+        "IMAGE-INFO.txt": [
+          845,
+          "232d2ab9ea18c635db04dc7de794243440f0b28483694123dacb8316dd0415ae"
+        ],
+        "OpenBSD-8.0-Plasma-amd64.z01": [
+          2146435072,
+          "34b62772a84d4b7242655cdaefb9ceef1d42ac8c1eac3cc28ff386c87d8f10b8"
+        ],
+        "OpenBSD-8.0-Plasma-amd64.zip": [
+          1189411654,
+          "ef2efe89351acaffc19126a3196ea7148372043e43c2432af752aae157a7a3d1"
+        ],
+        "PACKAGES.txt": [
+          8273,
+          "96777c47b8757eae4559d2bac7f1695a445b7b94e6d35a374c8fd080a311a7ca"
+        ],
+        "SHA256SUMS-downloads.txt": [
+          190,
+          "ed8aab28601d7597be157322ca725a9e79058f09ab99c3b8d5a44b2c8d3759f1"
+        ],
+        "START-HERE.txt": [
+          5229,
+          "62588ae988effe98f64ff72e7e178d1d7c33a94010f8e3ce4238902a8cf7f49e"
+        ],
+        "terminal.png": [
+          176162,
+          "7e5ac85a27080150294aec0ef5b70b50cf7b5c8436225cef016ff53c19b42083"
+        ],
+        "verification.txt": [
+          1227,
+          "a3e7e747d234ed2ab124c8722b64c27ccf9df2667584748986413767de7cfe87"
+        ]
+      }
+    },
+    "cwm": {
+      "source": "development-zip-cwm-48839986151-1",
+      "id": 478617422,
+      "job": 150177510900,
+      "tag": "virtualbox-2026.12.14-cwm",
+      "assets": {
+        "before-login.png": [
+          46994,
+          "4405996261255f305d912c2cfbfec2122c8e72095b4fc51eaa44b92919032ca5"
+        ],
+        "desktop.png": [
+          26248,
+          "273ce0f91b2bb34d2208da20b532570776cf1048c97b929833fffb294ce49522"
+        ],
+        "IMAGE-INFO.txt": [
+          831,
+          "20f1f06210a5c3dcd4517482dd7ef802d6d1d5cc4cf689334926647c431eb9ad"
+        ],
+        "OpenBSD-8.0-cwm-amd64.zip": [
+          1847234922,
+          "6e70a6bbaf50e391ae4aac5e51ce80aef663c8dd1d9669bbb91cc77fceeb7579"
+        ],
+        "PACKAGES.txt": [
+          3463,
+          "491281a9939bc74453429fec9c1da8884f3369e070432797a43441bbd1830081"
+        ],
+        "SHA256SUMS-downloads.txt": [
+          92,
+          "ef5d957769f56caf2829be9becd864e670ba562b1a02277b496e483546d573de"
+        ],
+        "START-HERE.txt": [
+          5256,
+          "58f400ce68022779f27c499ef8ef079bf070e41ea0785fc006c4cbfc281248cd"
+        ],
+        "terminal.png": [
+          16030,
+          "a0f275c0812fe0679a993bf681c057206f02f833a4d996097e0d31fb8bd7fb23"
+        ],
+        "verification.txt": [
+          1866,
+          "83695cda1e9db2a77b2f58b38c6c2568465b0dc1283445611e61e617240c609c"
+        ]
+      }
+    }
+  }
+}

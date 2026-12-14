@@ -4,11 +4,41 @@ Created and directed by **Alfredo Llaquet-Alsina**. Implemented by **ChatGPT**.
 
 Choose Xfce, GNOME, KDE Plasma or cwm. Each edition comes with OpenBSD 8.0 and one desktop already installed. Download a virtual hard disk and start the installed system in a window on your computer. Each edition is a separate download.
 
-**Also in this collection** · [FreeBSD desktops](https://github.com/AlfredoLlaquet/FreeBSD15-VM-for-VirtualBox/tree/development) · [Other BSD desktops](https://github.com/AlfredoLlaquet/OtherBSD-VM-for-VirtualBox/tree/development)
+**Also in this collection** · [FreeBSD desktops](https://github.com/AlfredoLlaquet/FreeBSD15-VM-for-VirtualBox) · [Other BSD desktops](https://github.com/AlfredoLlaquet/OtherBSD-VM-for-VirtualBox)
+
+## Contents
+
+- [Choose your desktop](#choose-your-desktop)
+- [Download and extract your virtual disk](#download-and-extract-your-virtual-disk)
+- [Create your virtual machine](#create-your-virtual-machine)
+- [Configure your virtual machine](#configure-your-virtual-machine)
+- [Start your virtual machine](#start-your-virtual-machine)
+- [Sign in and change your passwords](#sign-in-and-change-your-passwords)
+- [Using your edition](#using-your-edition)
+  - [Xfce](#xfce)
+  - [GNOME](#gnome)
+  - [KDE Plasma](#kde-plasma)
+  - [cwm](#cwm)
+- [Shut down your virtual machine](#shut-down-your-virtual-machine)
+- [Troubleshooting](#troubleshooting)
+  - [Black application windows in GNOME](#black-application-windows-in-gnome)
+- [About the Author](#about-the-author)
+- [Nerd Section](#nerd-section)
+  - [How the image is prepared and verified](#how-the-image-is-prepared-and-verified)
+    - [An unattended installation from signed media](#an-unattended-installation-from-signed-media)
+    - [What must finish before the power goes off](#what-must-finish-before-the-power-goes-off)
+    - [Making VirtualBox prove that someone can use the desktop](#making-virtualbox-prove-that-someone-can-use-the-desktop)
+  - [Reading the disk from inside OpenBSD](#reading-the-disk-from-inside-openbsd)
+  - [From the login window to the four desktops](#from-the-login-window-to-the-four-desktops)
+  - [A small X11 desktop you can take apart](#a-small-x11-desktop-you-can-take-apart)
+  - [Hardware, networking, and the identity of a copy](#hardware-networking-and-the-identity-of-a-copy)
+  - [Checking the copy you downloaded](#checking-the-copy-you-downloaded)
+  - [Maintaining the downloads](#maintaining-the-downloads)
+  - [License](#license)
 
 ## Choose your desktop
 
-You’ll need [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on a 64-bit Intel or AMD computer. These disks cannot run in VirtualBox on an Apple silicon Mac or an Arm-based Windows PC. The instructions below use the English menus in VirtualBox 7.2.22. The RAM and processor settings are for one running machine.
+You’ll need a 64-bit Intel or AMD computer. If you don’t already have [VirtualBox](https://www.virtualbox.org/wiki/Downloads), install it on that computer first. These disks cannot run in VirtualBox on an Apple silicon Mac or an Arm-based Windows PC. The instructions below use the English menus in VirtualBox 7.2.22. The RAM and processor settings are for one running machine.
 
 | Edition | Desktop | RAM (MB) | Processors | Download size | Download |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -19,11 +49,13 @@ You’ll need [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on a 64-bi
 
 ## Download and extract your virtual disk
 
-1. Choose one edition in the table. Allow room on your computer for both the download and the extracted disk. You can find the extracted disk size under [Using your edition](#using-your-edition). Download **every file in that row** and save them in the same folder. A small archive consists of one `.zip` file. A larger archive also has numbered parts ending in `.z01`, `.z02` and so on.
+1. Choose one edition in the table. Allow room on your computer for both the download and the extracted disk. You can find the extracted disk size under [Using your edition](#using-your-edition). For Xfce or cwm, download the **ZIP** file. For GNOME or KDE Plasma, download **both .z01 and ZIP** from the same row and save them together in one folder.
 2. Open the file ending in **`.zip`**. For an archive with numbered parts, use an archive manager that supports split ZIP files, such as [7-Zip](https://www.7-zip.org/). Choose **Extract** and select a permanent folder for the six files inside.
 3. In the extracted folder, find the file ending in **`.vdi`**. That is your virtual hard disk. For example, the OpenBSD Xfce disk is named `OpenBSD-8.0-Xfce-amd64.vdi`. Leave the disk in that folder once you attach it to VirtualBox. The accompanying `START-HERE.txt` contains these instructions with the settings for your edition.
 
 On a **FreeBSD host**, you can extract any edition from a terminal. If you don’t have 7-Zip, install it as root with `pkg install 7-zip`. In a terminal in your download folder, run `7zz x OpenBSD-8.0-Xfce-amd64.zip` for OpenBSD Xfce. For a different edition, use the name of its file ending in `.zip`.
+
+You can [check the download and the extracted disk](#checking-the-copy-you-downloaded) against the published checksums. Do this before attaching the disk to VirtualBox. VirtualBox can change the file’s header as soon as you add the disk.
 
 ## Create your virtual machine
 
@@ -61,15 +93,13 @@ Here is the storage setup for OpenBSD Xfce. The disk is under **Controller: AHCI
 
 ## Start your virtual machine
 
-Select your machine in VirtualBox Manager and **click Start**. A new window shows the system starting up. Wait for the desktop or sign-in screen. Click inside the window before typing.
+Select your machine in VirtualBox Manager and **click Start**. A new window shows OpenBSD starting up. Wait for the sign-in screen. Click inside the window before typing.
 
 ## Sign in and change your passwords
 
-| Edition | What happens when you start the machine |
-| --- | --- |
-| All four editions | At the sign-in screen, enter `desktop` and press **Enter**. Type `OpenSesame` and press **Enter** again. |
+All four editions use the same sign-in details. The initial keyboard layout is US English. Enter `desktop` and press **Enter**. Type `OpenSesame` and press **Enter** again.
 
-The initial passwords are public. To change them on your copy, first open a terminal.
+**Both initial passwords are public.** Change them before you let anyone connect to your virtual machine over a network. First open a terminal inside OpenBSD.
 
 | Edition | How to open a terminal |
 | --- | --- |
@@ -77,7 +107,7 @@ The initial passwords are public. To change them on your copy, first open a term
 | KDE Plasma | Press **Alt+Space**, type `Konsole` and press **Enter**. |
 | cwm | Press **Super+Enter**. Super is the Windows key on a PC keyboard or the Command key on a Mac keyboard. |
 
-In the terminal, press **Enter** after each command or password. When you type a password, the terminal shows no characters. The initial keyboard layout is US English.
+In the terminal, press **Enter** after each command or password. When you type a password, the terminal shows no characters.
 
 1. Type `passwd` to change your own password. If asked for the current password, enter `OpenSesame`. Enter your new password twice.
 2. Type `su -` to switch to the administrator account, `root`. Enter the initial administrator password, `CheckOut_TheCrumbs.org`.
@@ -90,7 +120,7 @@ In the terminal, press **Enter** after each command or password. When you type a
 
 Open the applications menu on the panel to start a program. Use **Thunar** to browse your files. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.73 GB** on your computer. VirtualBox shows a disk capacity of **16.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-xfce-48840507647-1)
+This edition uses Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.73 GB** on your computer. VirtualBox shows a disk capacity of **16.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-xfce-48840507647-1)
 
 ![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-xfce-48840507647-1/desktop.png)
 
@@ -98,7 +128,7 @@ Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.7
 
 Press **Super** (the Windows or Command key) to open the Activities overview. Start typing an application name to find it. **Files** opens your home folder. Search for **Tour** for a guided introduction. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-gnome-48839986151-1)
+This edition uses GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-gnome-48839986151-1)
 
 ![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/desktop.png)
 
@@ -106,7 +136,7 @@ GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1
 
 Click the application launcher on the panel or press **Alt+Space** and type the name of a program. **Dolphin** manages your files. **Konsole** opens a terminal. To change the appearance of the desktop, open **System Settings**.
 
-Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-plasma-48839986151-1)
+This edition uses Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-plasma-48839986151-1)
 
 ![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/desktop.png)
 
@@ -193,7 +223,7 @@ When you open xterm in the Plasma edition, the program itself came from OpenBSD�
 
 The build starts with the same `install80.iso` an amd64 machine can boot from. Before starting QEMU, the builder obtains OpenBSD’s `SHA256.sig` and uses `signify` with a copy of the **OpenBSD 8.0 base public key** pinned in the build script. The signature authenticates the list of expected hashes. Hashing the downloaded ISO then establishes that this particular file matches the entry OpenBSD signed. The public key is what lets the builder trust the answer even when the ISO and the checksum list came from the same mirror. [Installer source](build_guest.py) · [OpenBSD installation guide](https://www.openbsd.org/faq/faq4.html) · [signify manual](https://man.openbsd.org/signify.1)
 
-On an OpenBSD system with the trusted 8.0 base key installed, the underlying check can be repeated in a directory containing the two downloaded files.
+To repeat the check on an OpenBSD system with the trusted 8.0 base key installed, open a terminal in the folder containing `SHA256.sig` and `install80.iso` and run the following command.
 
 ```sh
 signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig install80.iso
@@ -205,7 +235,7 @@ Once the installed system boots, two OpenBSD tools take over. `syspatch` applies
 
 The original **Xfce** disk has its own history. To prepare that release, the project reset the accounts on an existing installation, collected an inventory and packaged the disk in a ZIP file. The same installation ran on FreeBSD 15 and Ubuntu 24.04 hosts with VirtualBox 7.2.22. The Ubuntu test downloaded that public ZIP, verified the archive and disk hashes, signed in through xenodm, opened a terminal, fetched data over HTTPS and rebooted. [Original VirtualBox test](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/46039718550) · [Original screenshot](images/xfce.png)
 
-The distinction between two workflows matters here. [Resetting the passwords](.github/workflows/refresh.yml) boots a temporary overlay and exports a new disk with freshly salted password hashes. [Repackaging the download](.github/workflows/release-zips.yml) keeps the existing VDI byte for byte. A change to the instructions calls for the second operation.
+The distinction between two workflows matters here. [Resetting the passwords](.github/workflows/refresh.yml) boots a temporary overlay and exports a new disk with freshly salted password hashes. [Repackaging the download](.github/workflows/release-zips.yml) lets us replace the instructions inside the ZIP while keeping the existing virtual disk byte for byte. Editing the online guide alone requires neither operation.
 
 #### What must finish before the power goes off
 
@@ -235,12 +265,18 @@ The installer uses the whole virtual disk, leaves it unencrypted, sets the time 
 
 Inside that disk is a master boot record (MBR) with an OpenBSD partition. An OpenBSD *disklabel* subdivides that space into 512 MiB of swap and the filesystems mounted at `/`, `/tmp`, `/var`, `/usr`, `/usr/local`, and `/home`. This becomes practical when an application installer reports that it has run out of space. Most packaged applications live under `/usr/local`. In the Plasma test, that filesystem had 12.4 GiB available, while the root filesystem had 1.7 GiB. Asking `df -h /` whether Firefox will fit is like asking the ground-floor tenant how much room is left in the attic. [OpenBSD disk setup](https://www.openbsd.org/faq/faq14.html)
 
+To see how much space you have and where each filesystem is mounted, run these commands in a terminal inside OpenBSD.
+
 ```sh
 df -h / /usr/local /home
 mount
 ```
 
-The first command selects the filesystems containing those paths. The second shows their device names and mount options. In a root shell, `disklabel sd0` shows the partition boundaries, including swap, which never appears in `df`. On a running system, `syspatch -l` lists installed base patches and `pkg_info` lists installed packages. For maintenance, root runs `syspatch` for the base system and `pkg_add -u` for packages, following any reboot instructions from `syspatch`. The package mirror is recorded in `/etc/installurl`. Before updating, shut down the machine and back up the machine folder and the attached VDI. A snapshot on the same physical drive will disappear along with the drive if it fails.
+The first command reports the free space on the filesystems containing those paths. The second shows their device names and mount options. In a root shell, `disklabel sd0` shows the partition boundaries, including swap, which never appears in `df`. On a running system, `syspatch -l` lists installed base patches and `pkg_info` lists installed packages.
+
+**Before updating OpenBSD, shut down the virtual machine and back up both the machine folder and the attached VDI.** Keep the backup on another drive. A snapshot on the same physical drive will disappear along with the drive if it fails.
+
+Start the machine again, sign in and open a terminal. Type `su -` and enter your administrator password. Run `syspatch` to update the base system. Follow any instructions to reboot, then return to a root shell and run `pkg_add -u` to update the packages. OpenBSD reads the address of the package mirror from `/etc/installurl`.
 
 ### From the login window to the four desktops
 
@@ -273,7 +309,7 @@ OpenBSD reads `inet autoconf` from `/etc/hostname.em0`. VirtualBox’s NAT suppl
 
 ### Checking the copy you downloaded
 
-Each release contains two sets of SHA-256 checksums. Download `SHA256SUMS-downloads.txt` from the same **Assets** list as the archive to check the compressed download. After extraction, use `SHA256SUMS` to check the virtual disk. **Check the disk before attaching it to VirtualBox.** Opening the VDI can change its header, and the guest will write to the disk as soon as it boots.
+Under [Using your edition](#using-your-edition), find your desktop and follow **Release files and verification report**. In the **Assets** list, download `SHA256SUMS-downloads.txt` to the same folder as your ZIP. That list gives the expected SHA-256 checksum for each part of the download. The `SHA256SUMS` file inside the ZIP gives the checksum for the extracted virtual disk. **Check the disk before attaching it to VirtualBox.** Opening the VDI can change its header, and the guest will write to the disk as soon as it boots.
 
 For example, to check the Xfce download on OpenBSD or FreeBSD, open a terminal in the folder containing the ZIP file and run the first command below. After extracting the archive, open a terminal in the folder containing the VDI and run the second command.
 
@@ -282,9 +318,9 @@ sha256 OpenBSD-8.0-Xfce-amd64.zip
 sha256 OpenBSD-8.0-Xfce-amd64.vdi
 ```
 
-For another edition, substitute its actual filenames. If the archive spans several files, check every numbered part as well as the final `.zip`. Compare all 64 hexadecimal digits for each file with the matching entry in its checksum list. If the numbers differ, download the affected part again before you use the disk.
+For another edition, substitute its actual filenames. If the archive spans several files, check every numbered part as well as the final `.zip`. Compare all 64 hexadecimal digits for each file with the matching entry in its checksum list. If a ZIP part fails the check, download that part again. If the ZIP checks pass but the disk checksum differs, extract a fresh copy to an empty folder and check it before opening it in VirtualBox.
 
-On Linux, `sha256sum -c SHA256SUMS-downloads.txt` checks the whole download. Run `sha256sum -c SHA256SUMS` in the folder containing the extracted disk. On macOS, use `shasum -a 256` followed by the filename. In Windows PowerShell, use `Get-FileHash` followed by the filename and `-Algorithm SHA256`.
+On Linux, run `sha256sum -c SHA256SUMS-downloads.txt` in the folder containing the downloaded files. Run `sha256sum -c SHA256SUMS` in the folder containing the extracted disk. On macOS, use `shasum -a 256` followed by the filename. In Windows PowerShell, use `Get-FileHash` followed by the filename and `-Algorithm SHA256`.
 
 The ZIP contains the installed disk, `START-HERE.txt`, `SHA256SUMS`, `IMAGE-INFO.txt`, `LICENSE` and `THIRD-PARTY-NOTICES.txt`. On the release page, `PACKAGES.txt` lists installed package versions, and `verification.txt` records the desktop test. The three screenshots show the login window, the desktop and a terminal. When the workflow runs a separate trial at 4096 MB, it records the result in `4096-MB.txt`. The download checksums establish that the copies you received match this project’s release. OpenBSD’s signature authenticates the installer that started the process.
 
@@ -294,9 +330,8 @@ For a fresh Xfce installation, [Build OpenBSD Xfce for VirtualBox](.github/workf
 
 For GNOME, Plasma and cwm, [Prepare desktop packages](.github/workflows/prepare.yml) retains an edition-specific checkpoint for two days. The [release workflow](.github/workflows/release.yml) accepts that run’s identifier or selects the most recent matching checkpoint on `main`. A later build can receive newer packages. The inventory and test report tell you what the builder actually installed and tested.
 
-For a new guide or archive format, the [VirtualBox test workflow](.github/workflows/repackage.yml) starts with the releases recorded in [the edition list](collection/editions.json). The [ZIP release workflow](.github/workflows/release-zips.yml) retrieves the successful test and verifies the disk’s name, SHA-256 and hardware settings against its record. The [packaging script](collection/package.sh) checks the ZIP and compares the SHA-256 of the disk extracted from it with the original. The [publication script](collection/publish.sh) checks the uploads before opening the release. A [final check](collection/audit.py) downloads the same files a reader receives and verifies the disk’s SHA-256 again. These checks protect against two separate mistakes. A perfectly readable ZIP can contain the wrong disk. A correct archive can be missing a part on the download page.
+To replace the guide inside the ZIP or change the archive format, the [VirtualBox test workflow](.github/workflows/repackage.yml) starts with the releases recorded in [the edition list](collection/editions.json). The [ZIP release workflow](.github/workflows/release-zips.yml) retrieves the successful test and verifies the disk’s name, SHA-256 and hardware settings against its record. The [packaging script](collection/package.sh) checks the ZIP and compares the SHA-256 of the disk extracted from it with the original. The [publication script](collection/publish.sh) checks the uploads before opening the release. A [final check](collection/audit.py) downloads the same files a reader receives and verifies the disk’s SHA-256 again. These checks protect against two separate mistakes. A perfectly readable ZIP can contain the wrong disk. A correct archive can be missing a part on the download page.
 
 ### License
 
 The project’s original scripts, workflows, configuration, and documentation use the [Unlicense](LICENSE). The operating system and bundled applications retain their individual licenses. [Third-party notices](THIRD-PARTY-NOTICES.txt).
-

@@ -134,7 +134,7 @@ Checking the download
 SHA256SUMS-downloads.txt on the release page lists one SHA-256 checksum for each part of the ZIP. SHA256SUMS inside the ZIP lists the checksum of {filename}. Check the disk before you start it for the first time. Starting the machine writes to the disk and changes its checksum.
 
 Full instructions and screenshots
-https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/blob/development/README.md
+https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox#readme
 """)
 
 

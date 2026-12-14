@@ -1,8 +1,17 @@
-In this file, the agents must maintain the change history, record the decisions made, keep an up-to-date map of all repository files explaining their purpose, explain the directives to be followed, and document how new decisions translate into new or updated directives and files. This documentation file can grow as much as convenience requires.
+In this file, the agents must maintain the change history, record the decisions made, keep an up-to-date map of all repository files explaining their purpose, explain the directives to be followed, and document how new decisions translate into new or updated directives and files. This documentation file can grow as much as convenience requires. At the same time, information about old decisions, functionalities, or actions that are no longer applicable and whose interest has become only historic may be erased.
 
 # OpenBSD 8 desktops for VirtualBox
 
 This repository builds four OpenBSD 8.0/amd64 virtual hard disks. Each starts at a graphical login with one desktop installed. The [README](README.md) is the public setup guide and download index.
+
+## Working rules for every change
+
+- Alfredo Llaquet-Alsina directs the project. ChatGPT implements the changes he authorizes. Treat upstream repositories as read-only. Never send a change, issue, pull request or message to an upstream project. Check the owner, repository, branch and current commit before writing.
+- Favor reliability, performance and predictable recovery. Choose the simplest design that meets the current requirements, even when it replaces an earlier approach. Follow a change through every affected script, workflow, test and guide. Check both the new behavior and the features that already work.
+- Write in plain American English, including messages, comments and commit descriptions. Give readers enough information to recognize success and recover from errors. Keep the public guide, linked table of contents, author credit, technical explanation and file map current. Review the finished writing separately after testing.
+- Ask for essential choices before starting a long operation. Show progress, explain warnings when they occur and summarize them afterward. Allow people to pause, resume or cancel where possible. Reuse verified results. Continue independent work when one item fails. Protect original data and never publish an unverified replacement.
+- Keep the code easy to find, test and change. Give each component one clear purpose. Avoid unnecessary layers and duplicate instructions. Use one agent unless Alfredo authorizes more. A coordinator checks everyone’s work and preserves it before starting unattended jobs.
+- Keep work on the designated working branch until Alfredo approves publication. Verify all releases before updating the public links there. Advance `main` only by fast-forward, then read both branch positions back from GitHub. Do not start a build for a change to the documentation alone.
 
 ## Before launching GitHub Actions
 
@@ -173,9 +182,9 @@ The `collection/audit.py` script downloads every published ZIP part without sign
 
 The Xfce ZIP uses [run 48839881328](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839881328), which passed after the shutdown check learned to wait for VirtualBox to release its console. For GNOME, Plasma and cwm, [run 48838236784](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48838236784) verified guest shutdown as well as both boots. These tests used copies of the original disks.
 
-## December 11, 2026 — Recovery checkpoint for the desktop collection
+## Test results from December 11, 2026
 
-All changes and new download links are on `development`. All four editions passed startup, graphical use, reboot and shutdown in VirtualBox. Every public ZIP was downloaded and checked independently. The SHA-256 of each VDI matched its original. The graphical setup walkthroughs also passed for all four editions. No OpenBSD release or test is pending.
+All four editions passed startup, graphical use, reboot and shutdown in VirtualBox. Every public ZIP was downloaded and checked independently. The SHA-256 of each VDI matched its original. The graphical setup walkthroughs also passed for all four editions.
 
 | Task | Run |
 | --- | --- |
@@ -185,6 +194,18 @@ All changes and new download links are on `development`. All four editions passe
 | ZIP creation and anonymous download audit | [48839986151](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48839986151) |
 | ZIP audit for the targeted retry | [48840507647](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/48840507647) |
 
-**How to resume.** The [README download table](README.md#choose-your-desktop) links to the ZIPs that readers can try. The [independent verification record](docs/verification.md) gives the checksums, walkthrough results and release links. The original filenames, disk checksums, hardware settings and older archive checksums are in `collection/original-disks.json` and `collection/editions.json`. The table above includes earlier failed attempts so future maintainers can trace the fixes without repeating them. No workflow remains to be run for these downloads.
+## December 14, 2026 — Publishing the approved ZIP files
 
-Leave `main` and its downloads unchanged during local testing. If Alfredo later requests promotion, verify the release links, keep only the compressed disk downloads, and follow the promotion instructions in this file. Approval of these unchanged disks requires no rebuild.
+Alfredo authorized immutable releases of the exact ZIPs checked on December 11. The disk, the archive, every numbered part and the accompanying files must keep their original bytes. The last link in the printed guide reflects the address in use when the archive was made. The release notes, `collection/guide.py` and `collection/publish.sh` now direct readers to the public guide. The README has a linked table of contents and links to the two companion projects.
+
+### Files used for this publication
+
+| File | Purpose |
+| --- | --- |
+| `collection/verified-releases.json` | Name the approved source release, the successful download check, the new tag, and the size in bytes and SHA-256 of every file. |
+| `collection/promote.py` | Verify each source and the disk inside the ZIP, copy the files unchanged, compare the draft against the recorded checksums and verify the published download. |
+| `.github/workflows/publish-verified.yml` | Reserve the approved tags, then publish and check each edition separately. Only an explicit publication commit can start these jobs. |
+
+### How to resume
+
+The starting revision was `26b5ba3aeac0f83c46677e8442137dd234da6809`. The earlier tests and anonymous download checks passed for all 4 editions. The published checksum lists match all ZIP parts. GitHub’s release immutability setting is on. The publication run must still verify the approved files and the extracted disks, publish the releases and confirm their public downloads. No installation or recompression is required. Check the release jobs against `collection/verified-releases.json` before retrying any failed job. Preserve published tags. Once all jobs pass, update the README and verification links, check the guides and finish the fast-forward to `main`.
