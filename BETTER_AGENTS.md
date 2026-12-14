@@ -209,3 +209,5 @@ Alfredo authorized immutable releases of the exact ZIPs checked on December 11. 
 ### How to resume
 
 The starting revision was `26b5ba3aeac0f83c46677e8442137dd234da6809`. The earlier tests and anonymous download checks passed for all 4 editions. The published checksum lists match all ZIP parts. GitHub’s release immutability setting is on. The publication run must still verify the approved files and the extracted disks, publish the releases and confirm their public downloads. No installation or recompression is required. Check the release jobs against `collection/verified-releases.json` before retrying any failed job. Preserve published tags. Once all jobs pass, update the README and verification links, check the guides and finish the fast-forward to `main`.
+
+The preparation commit is on GitHub. All relative links, nested contents links, workflow definitions, guide checksums, and simulated publication and retry checks passed locally. The next step is the publication run for December 14. Locate it by the commit that records the publication date in `collection/verified-releases.json`.
