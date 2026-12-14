@@ -42,16 +42,16 @@ You’ll need a 64-bit Intel or AMD computer. If you don’t already have [Virtu
 
 | Edition | Desktop | RAM (MB) | Processors | Download size | Download |
 | --- | --- | ---: | ---: | ---: | --- |
-| OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | 1.50 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-xfce-48840507647-1/OpenBSD-8.0-Xfce-amd64.zip) |
-| OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | 2.15 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/OpenBSD-8.0-GNOME-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/OpenBSD-8.0-GNOME-amd64.zip) |
-| OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | 3.34 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/OpenBSD-8.0-Plasma-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/OpenBSD-8.0-Plasma-amd64.zip) |
-| OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | 1.85 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/OpenBSD-8.0-cwm-amd64.zip) |
+| OpenBSD 8.0 Xfce | Xfce with the Applications menu and Thunar file manager | 3072 | 2 | 1.50 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-xfce/OpenBSD-8.0-Xfce-amd64.zip) |
+| OpenBSD 8.0 GNOME | GNOME with the Activities overview and Files | 6144 | 2 | 2.15 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-gnome/OpenBSD-8.0-GNOME-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-gnome/OpenBSD-8.0-GNOME-amd64.zip) |
+| OpenBSD 8.0 KDE Plasma | Plasma with the Dolphin file manager and Konsole terminal | 6144 | 2 | 3.34 GB | [.z01](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-plasma/OpenBSD-8.0-Plasma-amd64.z01) · [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-plasma/OpenBSD-8.0-Plasma-amd64.zip) |
+| OpenBSD 8.0 cwm | A keyboard-driven desktop with a panel and an on-screen system monitor | 3072 | 2 | 1.85 GB | [ZIP](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-cwm/OpenBSD-8.0-cwm-amd64.zip) |
 
 ## Download and extract your virtual disk
 
 1. Choose one edition in the table. Allow room on your computer for both the download and the extracted disk. You can find the extracted disk size under [Using your edition](#using-your-edition). For Xfce or cwm, download the **ZIP** file. For GNOME or KDE Plasma, download **both .z01 and ZIP** from the same row and save them together in one folder.
 2. Open the file ending in **`.zip`**. For an archive with numbered parts, use an archive manager that supports split ZIP files, such as [7-Zip](https://www.7-zip.org/). Choose **Extract** and select a permanent folder for the six files inside.
-3. In the extracted folder, find the file ending in **`.vdi`**. That is your virtual hard disk. For example, the OpenBSD Xfce disk is named `OpenBSD-8.0-Xfce-amd64.vdi`. Leave the disk in that folder once you attach it to VirtualBox. The accompanying `START-HERE.txt` contains these instructions with the settings for your edition.
+3. In the extracted folder, find the file ending in **`.vdi`**. That is your virtual hard disk. For example, the OpenBSD Xfce disk is named `OpenBSD-8.0-Xfce-amd64.vdi`. Leave the disk in that folder once you attach it to VirtualBox. The accompanying `START-HERE.txt` gives the settings for your edition. The last link in that guide may show changes still being tested. Use this page for the current instructions and screenshots.
 
 On a **FreeBSD host**, you can extract any edition from a terminal. If you don’t have 7-Zip, install it as root with `pkg install 7-zip`. In a terminal in your download folder, run `7zz x OpenBSD-8.0-Xfce-amd64.zip` for OpenBSD Xfce. For a different edition, use the name of its file ending in `.zip`.
 
@@ -120,25 +120,25 @@ In the terminal, press **Enter** after each command or password. When you type a
 
 Open the applications menu on the panel to start a program. Use **Thunar** to browse your files. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-This edition uses Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.73 GB** on your computer. VirtualBox shows a disk capacity of **16.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-xfce-48840507647-1)
+This edition uses Xfce Session `4.20.4`. The extracted virtual disk initially occupies about **4.73 GB** on your computer. VirtualBox shows a disk capacity of **16.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/virtualbox-2026.12.14-xfce)
 
-![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-xfce-48840507647-1/desktop.png)
+![OpenBSD with Xfce running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-xfce/desktop.png)
 
 ### GNOME
 
 Press **Super** (the Windows or Command key) to open the Activities overview. Start typing an application name to find it. **Files** opens your home folder. Search for **Tour** for a guided introduction. To open a terminal, press **Alt+F2**, type `xterm` and press **Enter**.
 
-This edition uses GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-gnome-48839986151-1)
+This edition uses GNOME Shell `49.10p2`. The extracted virtual disk initially occupies about **7.1 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/virtualbox-2026.12.14-gnome)
 
-![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-gnome-48839986151-1/desktop.png)
+![OpenBSD with GNOME running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-gnome/desktop.png)
 
 ### KDE Plasma
 
 Click the application launcher on the panel or press **Alt+Space** and type the name of a program. **Dolphin** manages your files. **Konsole** opens a terminal. To change the appearance of the desktop, open **System Settings**.
 
-This edition uses Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-plasma-48839986151-1)
+This edition uses Plasma Workspace `6.7.5`. The extracted virtual disk initially occupies about **10.6 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/virtualbox-2026.12.14-plasma)
 
-![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-plasma-48839986151-1/desktop.png)
+![OpenBSD with KDE Plasma running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-plasma/desktop.png)
 
 ### cwm
 
@@ -160,9 +160,9 @@ Press **Super+P**, type a program name, and press **Enter**. **Super** is the Wi
 | Super+Shift+1 through Super+Shift+4 | Move the active window to a workspace. |
 | Super+Shift+Q | Log out and return to the sign-in screen. |
 
-OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/development-zip-cwm-48839986151-1)
+OpenBSD 8.0 includes cwm. The extracted virtual disk initially occupies about **6.4 GB** on your computer. VirtualBox shows a disk capacity of **48.00 GB**. [Release files and verification report](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/tag/virtualbox-2026.12.14-cwm)
 
-![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/development-zip-cwm-48839986151-1/desktop.png)
+![OpenBSD with cwm running in VirtualBox](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/releases/download/virtualbox-2026.12.14-cwm/desktop.png)
 
 ## Shut down your virtual machine
 
@@ -243,7 +243,7 @@ For GNOME, Plasma, and cwm, package installation ends with a powered-off disk in
 
 One detail matters particularly on OpenBSD. During startup the system relinks its kernel in the background, preparing a newly arranged kernel for the **next** boot. A current boot that looks healthy says little about the file the bootloader will read tomorrow. Before powering down, the provisioning script waits for the relinker, checks its success message, and verifies `/bsd` against `/var/db/kernel.SHA256`. If that check fails, it retries the native relinker once. The script also switches the boot console from the serial port back to `pc0` so the next operator sees OpenBSD in the VM window. [Guest provisioning and kernel checks](guest/provision.sh)
 
-After a clean shutdown, `qemu-img convert` reads the overlay and its backing disk together and writes a standalone Virtual Disk Image (VDI) for VirtualBox. `qemu-img compare` then compares what the guest can read at corresponding disk addresses. The QCOW2 and VDI headers describe different formats, so whole-file hashes of those two files would answer the wrong question. Sector comparison establishes that the conversion preserved the virtual disk’s contents. The project takes a SHA-256 hash of the resulting **VDI** for later byte-for-byte checks. [QEMU disk image tools](https://www.qemu.org/docs/master/tools/qemu-img.html) · [Checking the downloaded VDI](#checking-the-copy-you-downloaded)
+After a clean shutdown, `qemu-img convert` reads the overlay and its backing disk together and writes a standalone VirtualBox Disk Image (VDI) for VirtualBox. `qemu-img compare` then compares what the guest can read at corresponding disk addresses. The QCOW2 and VDI headers describe different formats, so whole-file hashes of those two files would answer the wrong question. Sector comparison establishes that the conversion preserved the virtual disk’s contents. The project takes a SHA-256 hash of the resulting **VDI** for later byte-for-byte checks. [QEMU disk image tools](https://www.qemu.org/docs/master/tools/qemu-img.html) · [Checking the downloaded VDI](#checking-the-copy-you-downloaded)
 
 #### Making VirtualBox prove that someone can use the desktop
 
@@ -331,6 +331,8 @@ For a fresh Xfce installation, [Build OpenBSD Xfce for VirtualBox](.github/workf
 For GNOME, Plasma and cwm, [Prepare desktop packages](.github/workflows/prepare.yml) retains an edition-specific checkpoint for two days. The [release workflow](.github/workflows/release.yml) accepts that run’s identifier or selects the most recent matching checkpoint on `main`. A later build can receive newer packages. The inventory and test report tell you what the builder actually installed and tested.
 
 To replace the guide inside the ZIP or change the archive format, the [VirtualBox test workflow](.github/workflows/repackage.yml) starts with the releases recorded in [the edition list](collection/editions.json). The [ZIP release workflow](.github/workflows/release-zips.yml) retrieves the successful test and verifies the disk’s name, SHA-256 and hardware settings against its record. The [packaging script](collection/package.sh) checks the ZIP and compares the SHA-256 of the disk extracted from it with the original. The [publication script](collection/publish.sh) checks the uploads before opening the release. A [final check](collection/audit.py) downloads the same files a reader receives and verifies the disk’s SHA-256 again. These checks protect against two separate mistakes. A perfectly readable ZIP can contain the wrong disk. A correct archive can be missing a part on the download page.
+
+The [December 14 publication checks](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/49207205704) covered all four editions. We copied the tested ZIPs and accompanying files into immutable GitHub releases. GitHub locks the files and tags when we publish each release. We compared the sizes and SHA-256 checksums of all 40 files, then downloaded every public ZIP and checked the extracted disks against [the original disk checksums](collection/original-disks.json).
 
 ### License
 

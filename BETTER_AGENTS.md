@@ -23,7 +23,7 @@ The coordinator must first collect every participant’s current changes, commit
 - When a file is added, renamed, repurposed, or removed, update its entry in the file map below. Compare the map with `git ls-files`, including dotfiles and workflow files. Release downloads and temporary build products live outside that map.
 - Keep the opening paragraph of this file verbatim. Keep the entire contents of `AGENTS.md` as the single sentence “Read, follow, and update BETTER_AGENTS.md. This applies to any modification to the repository.”
 
-- Work on `development`. Keep upstream projects read-only. When Alfredo requests promotion, check the releases from `development`, update the download links there and then fast-forward `main`. Keep every download used by `main` available throughout review.
+- Work on the working branch. Keep upstream projects read-only. When Alfredo requests promotion, check the releases from the working branch, update the download links there and then fast-forward `main`. Keep every download used by `main` available throughout review.
 - Use plain American English in every guide and script. Keep the same headings, download table, screen-by-screen instructions, attribution, author paragraph and final Nerd Section across the three BSD desktop repositories. Report the exact memory values VirtualBox requests in MB and put the processor count next to each one. Explain every genuine difference between editions.
 - Ordinary documentation changes must not install a system, build a disk, or publish a download. Use the manual build or password reset workflows only when an actual change to a guest is requested.
 
@@ -66,8 +66,8 @@ The early entries cite commits on `main`. The file map describes the current bra
 | 2026-11-27 | Checkpoint selection became edition-specific when looking up the newest preparation. GNOME and Plasma kept the required 6144 MB test and gained a separately reported 4096 MB outcome. The README linked the verified downloads and explained their preparation, sizes, and test evidence. See `19fdb03`, `1274242`, `edf318a`, `77b8eaf`, and `b6d80fc`. |
 | 2026-11-28 | The README clarified the VirtualBox wizard, showed the desktop screenshots, and added a GNOME screen-blanking note. See `cc27a52`. |
 | 2026-11-29 | The README changed its graphics recommendation to VMSVGA, retained VBoxVGA in display troubleshooting, and explained how to resume a boot paused by VirtualBox. The change affected the README alone. See `fc75701`. |
-| 2026-11-30 | Created `development` at `main` commit `fc75701`. That tree contained neither repository instruction file. Added the one-sentence `AGENTS.md` and established `BETTER_AGENTS.md` as the place to maintain directives, decisions, change history, and the file map. |
-| 2026-12-04 | Updated the required opening paragraph in `BETTER_AGENTS.md`. In `README.md`, placed About the Author immediately before the Nerd Section, moved the attribution directly below the title, and made License a subsection of the Nerd Section. Prepared the documentation-only promotion from `development` to `main` with no release or GitHub Actions run. |
+| 2026-11-30 | Created the working branch at `main` commit `fc75701`. That tree contained neither repository instruction file. Added the one-sentence `AGENTS.md` and established `BETTER_AGENTS.md` as the place to maintain directives, decisions, change history, and the file map. |
+| 2026-12-04 | Updated the required opening paragraph in `BETTER_AGENTS.md`. In `README.md`, placed About the Author immediately before the Nerd Section, moved the attribution directly below the title, and made License a subsection of the Nerd Section. Prepared the documentation-only promotion from the working branch to `main` with no release or GitHub Actions run. |
 | 2026-12-04 | Corrected the guest name from FreeBSD to OpenBSD in the GNOME screen-blanking instructions in `README.md`. |
 | 2026-12-05 | Added a workaround to `README.md` for GNOME users whose GTK apps show black windows. The troubleshooting table explains how to open xterm and set the Cairo renderer through a per-user autostart entry. |
 | 2026-12-05 | Introduced the GNOME instructions in the “What to check” column of `README.md` with “Try the following workaround.” |
@@ -103,7 +103,7 @@ Each link names one tracked file relative to the repository root.
 | [`.github/workflows/prepare.yml`](.github/workflows/prepare.yml) | Installs GNOME, Plasma, and cwm packages in separate jobs and retains verified checkpoints for two days. Runs only on request. |
 | [`.github/workflows/release.yml`](.github/workflows/release.yml) | Manually verifies and publishes one or all of GNOME, Plasma, and cwm from their checkpoints. Requires the full VirtualBox test before publication and runs optional 4096 MB trials. |
 | [`.github/workflows/repackage.yml`](.github/workflows/repackage.yml) | Retrieves and checks the source archive, tests a private copy of the installed disk in VirtualBox, and saves the results and original disk hash. |
-| [`.github/workflows/release-zips.yml`](.github/workflows/release-zips.yml) | Matches a named edition to its successful VirtualBox run, retrieves the same original VDI, and publishes a verified ZIP prerelease from development. |
+| [`.github/workflows/release-zips.yml`](.github/workflows/release-zips.yml) | Matches a named edition to its successful VirtualBox run, retrieves the same original VDI, and publishes a verified ZIP prerelease from the working branch. |
 
 ### Packaging all four desktops
 
@@ -119,7 +119,7 @@ Each link names one tracked file relative to the repository root.
 | [`collection/publish.sh`](collection/publish.sh) | Prepares the GitHub release notes, uploads the files and verifies the uploaded assets before publication. |
 | [`collection/audit.py`](collection/audit.py) | Downloads the public release parts, checks their hashes and accompanying files, and compares the extracted disk with the tested original. |
 | [`collection/MakeSplitZip.java`](collection/MakeSplitZip.java) | Write split ZIP64 archives directly, including a compressed disk entry larger than 4 GiB. |
-| [`collection/reserve-tag.sh`](collection/reserve-tag.sh) | Reserve each development prerelease tag before packaging. If the branch advances, verify that only documentation changed. |
+| [`collection/reserve-tag.sh`](collection/reserve-tag.sh) | Reserve each trial release tag before packaging. If the branch advances, verify that only documentation changed. |
 
 ### Image construction and original Xfce verification
 
@@ -206,17 +206,18 @@ Alfredo authorized immutable releases of the exact ZIPs checked on December 11. 
 | `collection/promote.py` | Verify each source and the disk inside the ZIP, copy the files unchanged, compare the draft against the recorded checksums and verify the published download. |
 | `.github/workflows/publish-verified.yml` | Reserve the approved tags, then publish and check each edition separately. Only an explicit publication commit can start these jobs. |
 
-### How to resume
+### Publication and verification
 
-The starting revision was `26b5ba3aeac0f83c46677e8442137dd234da6809`. The earlier tests and anonymous download checks passed for all 4 editions. The published checksum lists match all ZIP parts. GitHub’s release immutability setting is on. The publication run must still verify the approved files and the extracted disks, publish the releases and confirm their public downloads. No installation or recompression is required. Check the release jobs against `collection/verified-releases.json` before retrying any failed job. Preserve published tags. Once all jobs pass, update the README and verification links, check the guides and finish the fast-forward to `main`.
+[Run 49207205704](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/49207205704) reserved the release tags at `2bd7356d9c686db9b6bae99e402910e27e7eddb8`. The first attempt verified the original disks and created the drafts. GitHub did not list the new drafts immediately. Retrying the affected jobs in the same run reused those drafts. The release script now waits for GitHub to list a new draft and report all upload checksums before it continues.
 
-The preparation commit is on GitHub. All relative links, nested contents links, workflow definitions, guide checksums, and simulated publication and retry checks passed locally. The next step is the publication run for December 14. Locate it by the commit that records the publication date in `collection/verified-releases.json`.
+All four releases are immutable. The 40 uploaded files matched the original names, sizes and SHA-256 checksums. Downloading the six ZIP files and numbered parts without signing in reproduced all four original disk checksums. We left the operating systems and archives unchanged. The [verification record](docs/verification.md) and [setup guide](README.md) link to the published copies. `collection/update_readme.py` recognizes the approved release for each disk so refreshing the table keeps those links.
 
-[Publication run 49207205704](https://github.com/AlfredoLlaquet/OpenBSD8-VM-for-VirtualBox/actions/runs/49207205704) uses revision `2bd7356d9c686db9b6bae99e402910e27e7eddb8`. Inspect each job for its final result before updating the download links.
+### Future editions
 
-GitHub created the following drafts after the disk checks passed. The jobs read the release list before the new drafts appeared, so they stopped before uploading files. I checked the empty drafts and their tags against the approved revision. Retry only the failed jobs in run 49207205704. They can now use these drafts to upload the original files and check each public download.
+Prepare and check new trial ZIPs separately. For a promotion, review each edition in `collection/verified-releases.json`. Use a fresh tag for each new release. Record the trial release tag and identifier, the successful download job number and every file’s size and SHA-256 checksum. Preserve the order of the editions. The script marks the first edition as the latest release on GitHub. Commit the reviewed list and the recovery instructions before requesting publication.
 
-- cwm (481078553)
-- gnome (481078791)
-- plasma (481078840)
-- xfce (481078016)
+On the designated working branch, a commit that changes the release list, publication script or publication workflow can start the jobs. Begin the commit message with `Publish the verified VirtualBox ZIP files` only after Alfredo authorizes publication. Record the run number here. If a job fails, inspect the tag, draft and uploaded checksums before retrying only that job. Never move a published tag. Update the public guide and verification record after the downloads pass. Check every download link before advancing `main`.
+
+### Checks before promotion
+
+The link checks covered every archive part, release page, screenshot and relative link in the guides. The README updater reproduced the same public links from both the old and new tables and rejected a simulated change in file size. The publication tests covered a delayed draft, a missing draft and a retry of an already published release. The remaining step is to confirm that `main` is an ancestor of the approved revision, advance it without forcing the update, and compare the two remote branch positions.
